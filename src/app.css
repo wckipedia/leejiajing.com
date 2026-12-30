@@ -1852,6 +1852,8 @@ main {
 		background: var(--surface);
 		box-shadow: 5px 5px var(--edge);
 	}
+	/* Keep glyph widths fixed as the title moves on hover and selection. */
+	.project-entry h3 > button .project-entry__title { font-variation-settings: 'wght' 580; }
 	.project-entry + .project-entry { border-top: 2px dashed var(--detail-divider); }
 	.project-entry__control { color: var(--ink); background: var(--gold); padding: .4rem; }
 	.history-tabs button[aria-selected='true'] { background: var(--mint); color: var(--ink); }
