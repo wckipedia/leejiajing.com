@@ -105,8 +105,7 @@ navigation and resets on reload. The original design is the default.
 
 The block title replaces the variable-weight intro with staggered drops and
 a small lift near the pointer. Gravity mode uses the same SVG glyphs.
-Clouds drift continuously at different speeds and stars twinkle independently. The landscape robot hops on hover or
-focus and opens Letter Leap on activation. Reduced motion keeps the scene still.
+Clouds drift continuously at different speeds and stars twinkle independently. Reduced motion keeps the scene still.
 
 ### Retro project disclosure
 

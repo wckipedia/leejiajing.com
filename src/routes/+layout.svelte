@@ -62,8 +62,6 @@
 		if (pending === keys) Arcade = game.default;
 	}
 
-	setContext('openArcade', openArcade);
-
 	function listen(event: KeyboardEvent) {
 		if (Arcade || event.repeat) return;
 		if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented ||

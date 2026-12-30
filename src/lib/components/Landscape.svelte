@@ -1,8 +1,4 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
-
-	const openArcade = getContext<() => void>('openArcade');
-
 	// Stepped silhouettes leave the centre open for the title and links.
 	function hills(base: number, height: number, phase: number) {
 		let path = 'M0 60';
@@ -64,34 +60,7 @@
 	</svg>
 </div>
 
-<button class="bot" aria-label="Play Letter Leap" title="Play Letter Leap" onclick={openArcade}>
-	<svg viewBox="0 0 20 22" shape-rendering="crispEdges" aria-hidden="true">
-		<path fill="#211a41" d="M8 0h4v3h5v2h3v13h-3v4h-5v-3H8v3H3v-4H0V5h3V3h5Z"/>
-		<path fill="#6affe1" d="M9 1h2v3h5v2h3v10h-3v2H4v-2H1V6h3V4h5Z"/>
-		<path fill="white" d="M4 4h12v1H4v2H2V6h2Z"/>
-		<path fill="#211a41" d="M5 7h13v8H5Z"/>
-		<path fill="white" d="M8 9h2v4H8zm6 0h2v4h-2Z"/>
-	</svg>
-</button>
-
 <style>
-	.bot {
-		position: absolute;
-		z-index: 1;
-		left: 24%;
-		bottom: min(3.3vw, 4.8%);
-		width: clamp(44px, 4.5vw, 76px);
-		padding: 6px 4px 0;
-		cursor: pointer;
-	}
-	@media (max-width: 700px) {
-		.bot { left: 18%; bottom: 3%; }
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.bot:is(:hover, :focus-visible) svg { animation: hop 440ms steps(7); }
-	}
-	@keyframes hop { 50% { transform: translateY(-55%); } }
-
 	.scenery {
 		position: absolute;
 		inset: 0;
