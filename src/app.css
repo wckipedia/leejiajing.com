@@ -141,6 +141,25 @@ main {
 	animation-name: route-incoming-from-home;
 }
 
+/* Keep the sticky header outside the sliding page snapshots. */
+:root[data-route-transition] .site-header {
+	view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+	z-index: 50;
+	animation: none;
+}
+
+::view-transition-old(site-header) {
+	display: none;
+}
+
+::view-transition-new(site-header) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 440ms;

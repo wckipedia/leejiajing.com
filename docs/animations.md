@@ -52,6 +52,7 @@ interaction.
 - Contact and Back home links use client-side navigation only for the home and
   contact routes, so the anchors still work normally without JavaScript.
 - The transition uses the native View Transitions API when available.
+  The sticky header stays in place without sliding or fading in either direction.
 - When native route transitions are unavailable, a fixed snapshot of the current
   main content slides away while the incoming page settles in, avoiding a blank
   intermediate frame.
