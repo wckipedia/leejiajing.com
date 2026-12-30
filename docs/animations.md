@@ -114,3 +114,10 @@ The drawer expands in steps while ten columns of coloured blocks drop away
 from left to right. Closing reverses the cascade. CSS transitions let the
 columns reverse in place if the visitor changes direction mid-animation.
 Reduced motion skips the blocks entirely.
+
+### Retro history tabs
+
+Switching to Education reveals the new panel with rows of blocks sweeping
+right. Returning to Work reverses the direction. Only the content panel is
+covered, leaving both tabs available throughout the wipe. Reduced motion
+shows the selected panel immediately.

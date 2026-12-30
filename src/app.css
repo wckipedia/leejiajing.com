@@ -1886,3 +1886,12 @@ main {
 		transition: none;
 	}
 }
+
+:root.retro .history-panel {
+	position: relative;
+}
+
+:root.retro .history-panel,
+:root.retro .history-entry {
+	animation: none;
+}

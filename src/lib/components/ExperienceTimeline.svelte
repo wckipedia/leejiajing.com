@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
+	import BlockWipe from './BlockWipe.svelte';
 	import type { TimelineEntry } from '$lib/data/portfolio';
 
 	let {
@@ -11,14 +13,17 @@
 
 	type Tab = 'work' | 'education';
 
+	const retro = getContext<{ enabled: boolean }>('retro');
 	let activeTab = $state<Tab>('work');
 	let tabDirection = $state<1 | -1>(1);
+	let wipe = $state(false);
 	const entries = $derived(activeTab === 'work' ? work : education);
 
 	function selectTab(tab: Tab) {
 		if (tab === activeTab) return;
 
 		tabDirection = tab === 'education' ? 1 : -1;
+		wipe = retro.enabled;
 		activeTab = tab;
 		requestAnimationFrame(() => {
 			document.getElementById(`${tab}-tab`)?.focus();
@@ -80,6 +85,9 @@
 			role="tabpanel"
 			aria-labelledby={`${activeTab}-tab`}
 		>
+			{#if retro.enabled && wipe}
+				<BlockWipe direction={tabDirection} />
+			{/if}
 			{#each entries as entry (entry.id)}
 				<article class="history-entry">
 					<div class="history-entry__heading">
