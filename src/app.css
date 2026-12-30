@@ -1858,3 +1858,31 @@ main {
 		.kinetic-name__character { animation: none; }
 	}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	:root.retro .project-details {
+		transition: grid-template-rows 320ms steps(12), visibility 0s 320ms;
+	}
+
+	:root.retro .project-details--open {
+		transition: grid-template-rows 370ms steps(14), visibility 0s;
+	}
+
+	/* The blocks reveal fully laid out content instead of the standard stagger. */
+	:root.retro .project-details__overflow {
+		position: relative;
+	}
+
+	:root.retro .project-details :is(.project-details__overflow, section > *, .project-details__footer) {
+		opacity: 1;
+		transform: none;
+		transition: none;
+		will-change: auto;
+	}
+
+	:root.retro .project-details :is(section, li)::before,
+	:root.retro .project-details section::after {
+		transform: none;
+		transition: none;
+	}
+}

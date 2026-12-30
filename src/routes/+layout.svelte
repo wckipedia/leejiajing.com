@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { blockColours } from '$lib/retro';
 	import { setContext, tick, type Snippet } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import '../app.css';
@@ -10,7 +11,6 @@
 	setContext('retro', retro);
 	setContext('toggleRetro', toggleRetro);
 
-	const stripes = ['#ff575e', '#ff9235', '#ffdf39', '#52eb95', '#50e5ff', '#9985ff', '#ff78c4', '#ffce35', '#48f2ba', '#56aeff'];
 	let wiping = $state(false);
 	let curtain = $state<HTMLDivElement>();
 
@@ -98,7 +98,7 @@
 
 {#if wiping}
 	<div class="retro-wipe" bind:this={curtain} aria-hidden="true">
-		{#each stripes as colour}
+		{#each blockColours as colour}
 			<div style:background-color={colour}></div>
 		{/each}
 	</div>

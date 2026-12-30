@@ -1,8 +1,11 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
+	import BlockWipe from './BlockWipe.svelte';
 	import type { Project } from '$lib/data/portfolio';
 
 	let { projects }: { projects: Project[] } = $props();
 
+	const retro = getContext<{ enabled: boolean }>('retro');
 	let openProjectId = $state<string | null>(null);
 
 	function toggleProject(projectId: string) {
@@ -34,6 +37,9 @@
 				class:project-details--open={openProjectId === project.id}
 			>
 				<div class="project-details__overflow">
+					{#if retro.enabled}
+						<BlockWipe open={openProjectId === project.id} />
+					{/if}
 					<div class="project-details__grid">
 						<section>
 							<h4>Problem</h4>

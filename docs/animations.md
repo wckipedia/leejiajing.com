@@ -107,3 +107,10 @@ The block title replaces the variable-weight intro with staggered drops and
 a small lift near the pointer. Gravity mode uses the same SVG glyphs.
 Clouds drift continuously at different speeds and stars twinkle independently. The landscape robot hops on hover or
 focus and opens Letter Leap on activation. Reduced motion keeps the scene still.
+
+### Retro project disclosure
+
+The drawer expands in steps while ten columns of coloured blocks drop away
+from left to right. Closing reverses the cascade. CSS transitions let the
+columns reverse in place if the visitor changes direction mid-animation.
+Reduced motion skips the blocks entirely.

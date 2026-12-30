@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { blockColours } from '$lib/retro';
 	import BlockGlyph from './BlockGlyph.svelte';
 	import { onMount } from 'svelte';
 
@@ -20,7 +21,6 @@
 	let characters: HTMLSpanElement[] = [];
 
 	const words = $derived(text.split(' '));
-	const colours = ['#ff575e', '#ff9235', '#ffdf39', '#52eb95', '#50e5ff', '#9985ff', '#ff78c4', '#ffce35', '#48f2ba', '#56aeff'];
 
 	onMount(() => {
 		characters = Array.from(container.querySelectorAll<HTMLSpanElement>('.kinetic-name__character'));
@@ -243,7 +243,7 @@
 					<span
 						class="kinetic-name__character"
 						style:--character-index={wordIndex * (retro ? 3 : 4) + characterIndex}
-						style:color={retro ? colours[wordIndex * 3 + characterIndex] : undefined}
+						style:color={retro ? blockColours[wordIndex * 3 + characterIndex] : undefined}
 					>
 						{#if retro}<BlockGlyph letter={character} />{:else}{character}{/if}
 					</span>
