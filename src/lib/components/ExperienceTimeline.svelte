@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
-	import BlockWipe from './BlockWipe.svelte';
+	import { blockColours } from '$lib/retro';
 	import type { TimelineEntry } from '$lib/data/portfolio';
 
 	let {
@@ -16,14 +16,14 @@
 	const retro = getContext<{ enabled: boolean }>('retro');
 	let activeTab = $state<Tab>('work');
 	let tabDirection = $state<1 | -1>(1);
-	let wipe = $state(false);
+	let drop = $state(false);
 	const entries = $derived(activeTab === 'work' ? work : education);
 
 	function selectTab(tab: Tab) {
 		if (tab === activeTab) return;
 
 		tabDirection = tab === 'education' ? 1 : -1;
-		wipe = retro.enabled;
+		drop = retro.enabled;
 		activeTab = tab;
 		requestAnimationFrame(() => {
 			document.getElementById(`${tab}-tab`)?.focus();
@@ -47,6 +47,20 @@
 		}
 	}
 </script>
+
+{#snippet words(text: string, row: number)}
+	{#if retro.enabled && drop}
+		{#each text.split(' ') as word, column}
+			{#if column > 0}{' '}{/if}<span
+				class="falling-word"
+				style:--delay={`${row * 32 + (column % 7) * 22}ms`}
+				style:--tile={blockColours[(column + row) % blockColours.length]}
+			>{word}</span>
+		{/each}
+	{:else}
+		{text}
+	{/if}
+{/snippet}
 
 <div class="history">
 	<div class="history-tabs" role="tablist" aria-label="Career history">
@@ -85,21 +99,19 @@
 			role="tabpanel"
 			aria-labelledby={`${activeTab}-tab`}
 		>
-			{#if retro.enabled && wipe}
-				<BlockWipe direction={tabDirection} />
-			{/if}
-			{#each entries as entry (entry.id)}
+			{#each entries as entry, index (entry.id)}
+				{@const row = index * 3}
 				<article class="history-entry">
 					<div class="history-entry__heading">
 						<div>
-							<h3>{entry.organization}</h3>
-							<p>{entry.role}</p>
+							<h3>{@render words(entry.organization, row)}</h3>
+							<p>{@render words(entry.role, row + 1)}</p>
 						</div>
-						<p class="history-entry__period">{entry.period}</p>
+						<p class="history-entry__period">{@render words(entry.period, row)}</p>
 					</div>
 					<ul>
-						{#each entry.highlights as highlight (highlight)}
-							<li>{highlight}</li>
+						{#each entry.highlights as highlight, line (highlight)}
+							<li>{@render words(highlight, row + line + 2)}</li>
 						{/each}
 					</ul>
 				</article>
@@ -107,3 +119,30 @@
 		</div>
 	{/key}
 </div>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		.falling-word {
+			display: inline-block;
+			max-width: 100%;
+			overflow-wrap: anywhere;
+			animation: land 390ms steps(9) var(--delay) backwards;
+		}
+	}
+
+	@keyframes land {
+		0% {
+			opacity: 0;
+			transform: translateY(-3.5rem);
+		}
+		12%, 70% {
+			opacity: 1;
+			color: var(--ink);
+			background: var(--tile);
+			box-shadow: inset 0 2px #fff7, inset 0 -3px #211a4133;
+		}
+		72% { transform: translateY(0); }
+		84% { transform: translateY(-5px); }
+		100% { transform: none; }
+	}
+</style>

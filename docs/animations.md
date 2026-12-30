@@ -117,10 +117,9 @@ Reduced motion skips the blocks entirely.
 
 ### Retro history tabs
 
-Switching to Education reveals the new panel with rows of blocks sweeping
-right. Returning to Work reverses the direction. Only the content panel is
-covered, leaving both tabs available throughout the wipe. Reduced motion
-shows the selected panel immediately.
+On a tab change, words drop into their final positions in stepped waves.
+Each coloured tile bounces once and fades into plain text. The tabs stay
+still, and reduced motion shows the new content immediately.
 
 ### Retro Home and Contact navigation
 

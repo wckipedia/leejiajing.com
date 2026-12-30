@@ -1888,7 +1888,7 @@ main {
 }
 
 :root.retro .history-panel {
-	position: relative;
+	overflow: clip;
 }
 
 :root.retro .history-panel,
