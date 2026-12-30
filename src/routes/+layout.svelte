@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { blockColours } from '$lib/retro';
+	import RetroWipe from '$lib/components/RetroWipe.svelte';
 	import { setContext, tick, type Snippet } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import '../app.css';
@@ -11,32 +11,17 @@
 	setContext('retro', retro);
 	setContext('toggleRetro', toggleRetro);
 
-	let wiping = $state(false);
-	let curtain = $state<HTMLDivElement>();
-
-	async function sweep(from: number, to: number) {
-		const animations = Array.from(curtain!.children, (column, index) =>
-			column.animate([from, to].map(y => ({ transform: `translateY(${y}%)` })), {
-				duration: 290,
-				delay: index * 24,
-				easing: 'cubic-bezier(.4, 0, .2, 1)',
-				fill: 'both'
-			})
-		);
-		await Promise.all(animations.map(animation => animation.finished));
-	}
+	let wipe: RetroWipe;
 
 	async function toggleRetro() {
-		wiping = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		try {
-			if (wiping) {
-				await tick();
-				await sweep(-101, 0);
-			}
+		if (!await wipe.cover('theme')) {
 			await swapDesign();
-			if (wiping) await sweep(0, 101);
+			return;
+		}
+		try {
+			await swapDesign();
 		} finally {
-			wiping = false;
+			await wipe.reveal();
 		}
 	}
 
@@ -96,29 +81,4 @@
 	<Footer />
 </div>
 
-{#if wiping}
-	<div class="retro-wipe" bind:this={curtain} aria-hidden="true">
-		{#each blockColours as colour}
-			<div style:background-color={colour}></div>
-		{/each}
-	</div>
-{/if}
-
-<style>
-	.retro-wipe {
-		position: fixed;
-		inset: 0;
-		z-index: 100;
-		display: flex;
-		overflow: hidden;
-		pointer-events: none;
-	}
-
-	.retro-wipe div {
-		flex: 1;
-		margin-right: -1px;
-		background-image: linear-gradient(#fff5 5%, transparent 5% 89%, #211a4133 89% 98%, #211a41 98%);
-		background-size: 100% 10vw;
-		box-shadow: inset 3px 0 #fff5, inset -5px 0 #211a4133, inset -2px 0 #211a41;
-	}
-</style>
+<RetroWipe bind:this={wipe} />
