@@ -118,8 +118,8 @@ Reduced motion skips the blocks entirely.
 ### Retro history tabs
 
 Each tab switch gives the words fresh random colours, start times and drop
-heights. Bevelled tiles fall in 16 px steps and lock into place without a
-bounce. The last tile clears within 900 ms. The tabs and reading order stay
+heights. Bevelled tiles fall smoothly and settle without a
+bounce, then fade to plain text. The last tile clears within 900 ms. The tabs and reading order stay
 fixed, and reduced motion shows the new content immediately.
 
 ### Retro Home and Contact navigation
