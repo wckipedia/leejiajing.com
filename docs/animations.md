@@ -103,9 +103,9 @@ Five activations of Light/Dark spaced at most 600 ms apart toggle retro mode and
 the visitor to the top of the page. A staggered block wipe covers the design change. The theme persists across client-side
 navigation and resets on reload. The original design is the default.
 
-The uppercase title builds from individual tiles, starting at the bottom of
-each letter. The second line on phones has its own drop area. Once the last
-tile lands, compact SVG paths replace the animated tiles. Gravity mode can
+The uppercase title builds from connected four-square pieces. They slide
+sideways, turn where needed and drop straight into each letter from the
+bottom up. The second line on phones has its own drop area. Gravity mode can
 interrupt the intro and uses the completed letters. Reduced motion skips
 the assembly.
 Clouds drift continuously at different speeds and stars twinkle independently. Reduced motion keeps the scene still.
