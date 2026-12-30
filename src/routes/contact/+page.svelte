@@ -320,9 +320,9 @@
 	}
 
 	:global(.retro) .contact-form .form-field :is(input, textarea):focus {
-		outline: 2px solid var(--foreground);
-		outline-offset: 3px;
-		box-shadow: 7px 7px var(--accent), inset 5px 0 var(--accent);
+		/* Forced colours can replace the shadow with a system focus ring. */
+		outline: 2px solid transparent;
+		box-shadow: 7px 7px var(--accent);
 	}
 
 	:global(.retro) .contact-form .form-field [aria-invalid='true'] {
