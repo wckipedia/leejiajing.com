@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { blockColours } from '$lib/retro';
 	import BlockGlyph from './BlockGlyph.svelte';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 
 	// Interaction concept adapted from https://codepen.io/JuanFuentes/full/rgXKGQ
 	let {
@@ -20,6 +20,7 @@
 	let trigger: HTMLButtonElement;
 	let characters: HTMLSpanElement[] = [];
 
+	let assembling = $state(false);
 	const words = $derived(text.split(' '));
 
 	onMount(() => {
@@ -37,6 +38,16 @@
 		let clicks = 0;
 		let lastClick = 0;
 		let session: AbortController | undefined;
+
+		async function assembleName() {
+			assembling = true;
+			await tick();
+			const drops = container.getAnimations({ subtree: true });
+			await Promise.allSettled(drops.map(drop => drop.finished));
+			assembling = false;
+		}
+
+		if (retro && !reduceMotion.matches) assembleName();
 
 		function resetGravity() {
 			session?.abort();
@@ -63,6 +74,10 @@
 			try {
 				const { dropLetters } = await import('$lib/gravity');
 				if (signal.aborted) return;
+				if (assembling) {
+					assembling = false;
+					await tick();
+				}
 				handlePointerLeave();
 				container.classList.add('is-falling', 'intro-complete');
 				signal.addEventListener('abort', dropLetters(characters, resetGravity));
@@ -126,7 +141,7 @@
 		}
 
 		function startAnimation() {
-			if (!session && !animationFrame && interactive && visible && !document.hidden) {
+			if (!assembling && !session && !animationFrame && interactive && visible && !document.hidden) {
 				animationFrame = requestAnimationFrame(animate);
 			}
 		}
@@ -245,7 +260,7 @@
 						style:--character-index={wordIndex * (retro ? 3 : 4) + characterIndex}
 						style:color={retro ? blockColours[wordIndex * 3 + characterIndex] : undefined}
 					>
-						{#if retro}<BlockGlyph letter={character} />{:else}{character}{/if}
+						{#if retro}<BlockGlyph letter={character} {assembling} />{:else}{character}{/if}
 					</span>
 				{/each}
 			</span>
