@@ -115,7 +115,8 @@ are intentionally excluded.
 
 ## Retro portfolio experiment
 
-The preview uses an original block alphabet for the name, Jersey 10 for
-headings and controls, and Space Grotesk for longer copy. Gold, mint and
+Retro mode uses an original block alphabet for the name, Press Start 2P for
+section headings and key controls, and Pixelify Sans for navigation, project
+titles, form fields and longer copy. Both fonts are self-hosted. Gold, mint and
 pink buttons have dark outlines and stepped shadows. The landscape switches
 between daytime and twilight with the existing theme control.

@@ -11,9 +11,12 @@ importers:
       '@emailjs/browser':
         specifier: ^4.4.1
         version: 4.4.1
-      '@fontsource/jersey-10':
-        specifier: ^6.0.0
-        version: 6.0.0
+      '@fontsource-variable/pixelify-sans':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/press-start-2p':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@lucide/svelte':
         specifier: ^1.17.0
         version: 1.17.0(svelte@5.56.2)
@@ -232,8 +235,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/jersey-10@6.0.0':
-    resolution: {integrity: sha512-sIXYDsjuZK6TGO6BvnAWdwU9l7CoE0okADkQ0mgxzFgHRXO8IACy0HJ3bcDGmRER0E0G+iLSTjoW1YbHJVQbBQ==}
+  '@fontsource-variable/pixelify-sans@6.0.1':
+    resolution: {integrity: sha512-DyCv1OlJtSvJilxvHfc0VAHC52D263x0b1CKzXvaVQf9nkSYr4ALJg+OwyTOLk+bW71o3iELyfZ9gfEeEBm53w==}
+
+  '@fontsource/press-start-2p@6.0.1':
+    resolution: {integrity: sha512-yxBVthCbeA96Zxu08Svc4dfqd8Ux5TCH1SfOBxQF2H7XIF8AQTpm1iudS12dFKHfJHB9LaEZOLE7AfyVsZXX3g==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -994,7 +1000,9 @@ snapshots:
   '@esbuild/win32-x64@0.27.7':
     optional: true
 
-  '@fontsource/jersey-10@6.0.0': {}
+  '@fontsource-variable/pixelify-sans@6.0.1': {}
+
+  '@fontsource/press-start-2p@6.0.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
