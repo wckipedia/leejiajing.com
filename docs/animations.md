@@ -132,8 +132,8 @@ Reduced motion skips the wipe. Normal mode retains its existing transitions.
 
 The coloured lines between projects stay still. Four pixel brackets move
 in at the corners of the project button on hover or keyboard focus. Reduced
-motion shows the brackets immediately. Inside the drawer, the dividers draw over
-1.25 seconds after the block cascade starts clearing.
+motion shows the brackets immediately. Inside the drawer, the dividers start
+at staggered intervals and finish together 1.5 seconds after opening.
 Stacked layouts draw across instead of down.
 Reduced motion shows the coloured lines in full.
 

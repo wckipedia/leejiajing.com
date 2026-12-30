@@ -2002,13 +2002,15 @@ main {
 		.project-details--open .project-details__grid section + section::before,
 		.project-details--open .project-details__grid section + section::after,
 		.project-details--open .project-decisions li + li::before {
-			animation: draw-across 1250ms steps(28) var(--rail-delay, 400ms) backwards;
+			--rail-finish: 1500ms;
+			--start: var(--rail-delay, 240ms);
+			animation: draw-across calc(var(--rail-finish) - var(--start)) steps(32) var(--start) backwards;
 		}
 		.project-details--open .project-details__grid section + section::before {
 			animation-name: draw-down;
 		}
-		.project-details--open .project-details__grid section:nth-child(3) { --rail-delay: 580ms; }
-		.project-details--open .project-decisions li:nth-child(odd) { --rail-delay: 720ms; }
+		.project-details--open .project-details__grid section:nth-child(3) { --rail-delay: 380ms; }
+		.project-details--open .project-decisions li:nth-child(odd) { --rail-delay: 520ms; }
 	}
 }
 
