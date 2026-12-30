@@ -155,3 +155,9 @@ The fields power on in sequence, expanding from a coloured line like an
 arcade monitor. Focusing the form skips the remaining entrance delay. The
 active label changes from a coloured square to a pixel arrow that nudges
 twice. Reduced motion retains the static focus and validation indicators.
+
+### Retro project power-up
+
+Hovering or focusing a closed project gives Open the row's accent colour.
+It squashes, jumps and lands once in 380 ms without moving the surrounding
+text. Reduced motion keeps the colour change and skips the jump.
