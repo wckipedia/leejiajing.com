@@ -52,7 +52,7 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'carbon-emissions-estimator',
-		title: 'Carbon Emissions Estimator',
+		title: 'Emisory — Carbon Emissions Estimator',
 		summary:
 			'A local-first desktop workflow that estimates supplier emissions from invoice spending data.',
 		context: 'Final-year software project',
