@@ -146,3 +146,10 @@ in the document throughout. Reduced motion and forced colours show it immediatel
 The heading flips one letter at a time like a row of arcade coins. A short
 pink and mint shadow separates and rejoins behind the email line. Both
 effects play once and are skipped when reduced motion is enabled.
+
+### Retro Contact fields
+
+The fields power on in sequence, expanding from a coloured line like an
+arcade monitor. Focusing the form skips the remaining entrance delay. The
+active label changes from a coloured square to a pixel arrow that nudges
+twice. Reduced motion retains the static focus and validation indicators.

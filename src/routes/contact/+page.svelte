@@ -288,4 +288,71 @@
 		35% { text-shadow: -3px 0 var(--pink), 3px 0 var(--mint); }
 		65% { text-shadow: 1px 0 var(--pink), -1px 0 var(--mint); }
 	}
+
+	:global(.retro) .form-field {
+		--accent: var(--mint);
+		--start: 350ms;
+	}
+	:global(.retro) .form-field:nth-child(2) { --accent: var(--pink); --start: 490ms; }
+	:global(.retro) .form-field:nth-child(3) { --accent: #70afff; --start: 630ms; }
+	:global(.retro) .form-field:nth-child(4) { --accent: var(--gold); --start: 770ms; }
+
+	:global(.retro) .form-field label {
+		display: flex;
+		align-items: center;
+		gap: .65rem;
+	}
+
+	:global(.retro) .form-field label::before {
+		content: '';
+		width: .8rem;
+		height: .8rem;
+		background: var(--accent);
+		border: 2px solid var(--edge);
+		box-shadow: 2px 2px var(--edge);
+	}
+
+	:global(.retro) .form-field:focus-within label::before {
+		background: var(--foreground);
+		border: 0;
+		box-shadow: none;
+		clip-path: polygon(0 0, 40% 0, 40% 20%, 70% 20%, 70% 40%, 100% 40%, 100% 60%, 70% 60%, 70% 80%, 40% 80%, 40% 100%, 0 100%);
+	}
+
+	:global(.retro) .contact-form .form-field :is(input, textarea):focus {
+		outline: 2px solid var(--foreground);
+		outline-offset: 3px;
+		box-shadow: 7px 7px var(--accent), inset 5px 0 var(--accent);
+	}
+
+	:global(.retro) .contact-form .form-field [aria-invalid='true'] {
+		--accent: var(--error);
+		border-color: var(--error);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.retro) .form-field :is(input, textarea) {
+			animation: power-on 540ms steps(9) var(--start) backwards;
+		}
+
+		/* Never hide a field once the visitor starts interacting with the form. */
+		:global(.retro) .contact-form:focus-within :is(input, textarea) {
+			animation-delay: -1s;
+		}
+
+		:global(.retro) .form-field:focus-within label::before {
+			animation: select-field 340ms steps(3) 2;
+		}
+	}
+
+	@keyframes power-on {
+		0% { clip-path: inset(48% 48%); background-color: var(--accent); }
+		38% { clip-path: inset(46% -6px); background-color: var(--accent); }
+		78% { clip-path: inset(0 -6px -6px); box-shadow: 5px 5px var(--accent); }
+		100% { clip-path: inset(0 -6px -6px); }
+	}
+
+	@keyframes select-field {
+		50% { transform: translateX(.35rem); }
+	}
 </style>
