@@ -1910,7 +1910,7 @@ main {
 	animation: none;
 }
 
-/* Pixel rails draw across project boundaries and through the open drawer. */
+/* Static row dividers and pixel brackets frame the active project button. */
 :root.retro .project-index {
 	--rail: #0fa88a;
 	--rail-axis: to right;
@@ -1947,10 +1947,38 @@ main {
 		transition: none;
 	}
 
+	.project-entry h3 > button {
+		position: relative;
+	}
+
+	.project-entry h3 > button::before {
+		content: '';
+		position: absolute;
+		inset: 5px 2px;
+		pointer-events: none;
+		border: 4px solid var(--rail);
+		--corner: linear-gradient(black 0 0);
+		mask: var(--corner) top left, var(--corner) top right,
+			var(--corner) bottom left, var(--corner) bottom right;
+		mask-size: 18px 18px;
+		mask-repeat: no-repeat;
+		opacity: 0;
+	}
+
+	.project-entry h3 > button:focus-visible::before {
+		opacity: 1;
+	}
+
+	@media (hover: hover) {
+		.project-entry h3 > button:hover::before { opacity: 1; }
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
-		.project-entry + .project-entry:is(:hover, :focus-within)::before {
-			opacity: 1;
-			animation: draw-across 1050ms steps(32) backwards;
+		.project-entry h3 > button::before {
+			transition: inset 160ms steps(4), opacity 120ms steps(3);
+		}
+		.project-entry h3 > button:is(:hover, :focus-visible)::before {
+			inset: 10px 7px;
 		}
 		.project-details--open .project-details__grid section + section::before,
 		.project-details--open .project-details__grid section + section::after,
