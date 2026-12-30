@@ -134,3 +134,9 @@ Segmented lines draw across the boundaries between project rows on hover or
 keyboard focus. Inside the drawer, the dividers draw over 1.25 seconds after
 the block cascade starts clearing. Stacked layouts draw across instead of down.
 Reduced motion shows the coloured lines in full.
+
+### Retro project text
+
+Problem, Key decisions and Result reveal in reading order with a coloured
+leading edge that follows each paragraph across line breaks. Text remains
+in the document throughout. Reduced motion and forced colours show it immediately.

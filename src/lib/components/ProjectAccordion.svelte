@@ -43,19 +43,19 @@
 					<div class="project-details__grid">
 						<section>
 							<h4>Problem</h4>
-							<p>{project.problem}</p>
+							<p><span class="scan">{project.problem}</span></p>
 						</section>
 						<section class="project-decisions">
 							<h4>Key decisions</h4>
 							<ol>
 								{#each project.decisions as decision (decision)}
-									<li>{decision}</li>
+									<li><span class="scan">{decision}</span></li>
 								{/each}
 							</ol>
 						</section>
 						<section>
 							<h4>Result</h4>
-							<p>{project.result}</p>
+							<p><span class="scan">{project.result}</span></p>
 						</section>
 					</div>
 
@@ -80,3 +80,32 @@
 		</article>
 	{/each}
 </div>
+
+<style>
+	/* A sliced inline background follows the words across line breaks. */
+	@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+		@supports (background-clip: text) {
+			:global(.retro) .project-details--open .scan {
+				box-decoration-break: slice;
+				background-image: linear-gradient(to right, var(--muted) 45%, var(--rail) 45% 50%, transparent 50%);
+				background-size: 225% 100%;
+				background-clip: text;
+				animation: print 900ms steps(40) 340ms backwards;
+			}
+
+			:global(.retro) .project-details--open .project-decisions .scan {
+				animation-duration: 620ms;
+				animation-delay: 460ms;
+			}
+
+			:global(.retro) .project-details--open li:nth-child(2) .scan { animation-delay: 680ms; }
+			:global(.retro) .project-details--open li:nth-child(n + 3) .scan { animation-delay: 900ms; }
+			:global(.retro) .project-details--open section:last-child .scan { animation-delay: 630ms; }
+		}
+	}
+
+	@keyframes print {
+		from { color: transparent; background-position: 100% 0; }
+		to { color: transparent; background-position: 0 0; }
+	}
+</style>
