@@ -140,9 +140,10 @@ Reduced motion shows the coloured lines in full.
 
 ### Retro project text
 
-Problem, Key decisions and Result reveal in reading order with a coloured
-leading edge that follows each paragraph across line breaks. Text remains
-in the document throughout. Reduced motion and forced colours show it immediately.
+Problem, Key decisions and Result type out like RPG dialogue at 14 ms per
+character. A blinking block cursor follows each paragraph and disappears
+when the line finishes. Unrevealed text reserves its space. Screen readers,
+reduced motion and forced colours get the complete text immediately.
 
 ### Retro Contact lettering
 
