@@ -80,7 +80,8 @@ async function runFallbackTransition(href: string, direction: TransitionDirectio
 }
 
 async function navigateWithTransition(href: string, direction: TransitionDirection) {
-	if (prefersReducedMotion()) {
+	// The shared layout handles retro navigation, including browser history.
+	if (prefersReducedMotion() || document.documentElement.classList.contains('retro')) {
 		await goto(href, { noScroll: false });
 		return;
 	}

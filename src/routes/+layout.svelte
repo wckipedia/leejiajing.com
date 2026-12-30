@@ -1,7 +1,7 @@
 <script lang="ts">
 	import RetroWipe from '$lib/components/RetroWipe.svelte';
 	import { setContext, tick, type Snippet } from 'svelte';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import '../app.css';
 	import { Footer, Header } from '$lib/components';
 
@@ -12,6 +12,19 @@
 	setContext('toggleRetro', toggleRetro);
 
 	let wipe: RetroWipe;
+
+	onNavigate(async ({ from, to }) => {
+		if (!retro.enabled || !to) return;
+
+		const toContact = from?.route.id === '/' && to.route.id === '/contact';
+		const toHome = from?.route.id === '/contact' && to.route.id === '/';
+		if (!toContact && !toHome) return;
+
+		// SvelteKit swaps the route under the blocks, then calls us after the DOM update.
+		if (await wipe.cover(toContact ? 'to-contact' : 'to-home')) {
+			return () => { void wipe.reveal(); };
+		}
+	});
 
 	async function toggleRetro() {
 		if (!await wipe.cover('theme')) {

@@ -121,3 +121,10 @@ Switching to Education reveals the new panel with rows of blocks sweeping
 right. Returning to Work reverses the direction. Only the content panel is
 covered, leaving both tabs available throughout the wipe. Reduced motion
 shows the selected panel immediately.
+
+### Retro Home and Contact navigation
+
+Rows of blocks sweep left to open Contact and right to return home, including
+browser history and footer links. The route changes while the rows cover the
+content below the sticky navbar. The navbar stays mounted and visible.
+Reduced motion skips the wipe. Normal mode retains its existing transitions.
