@@ -572,6 +572,11 @@ main {
 	cursor: grab;
 }
 
+.gravity-layer svg {
+	width: 100%;
+	height: 100%;
+}
+
 .gravity-layer span:active {
 	cursor: grabbing;
 }
@@ -1812,13 +1817,14 @@ main {
 	.kinetic-name { line-height: 0; }
 	.kinetic-name__visual {
 		transform: none;
-		gap: 3.6cqw;
-		font-size: 8.45cqw;
+		gap: 4.6cqw;
+		align-items: flex-start;
+		font-size: 7.5cqw;
 	}
-	.kinetic-name__word { gap: .075em; }
+	.kinetic-name__word { gap: .125em; align-items: flex-start; }
 	.kinetic-name__character {
-		width: 1em;
-		height: 1.444em;
+		width: auto;
+		height: 1.63em;
 		animation: drop-block 560ms steps(10) backwards;
 		animation-delay: calc(var(--character-index) * 65ms);
 	}
@@ -1860,7 +1866,7 @@ main {
 	.site-footer { background: var(--surface); border-top: 3px solid var(--edge); }
 	@media (max-width: 700px) {
 		.hero__inner { padding-block: 4rem 8rem; }
-		.kinetic-name__visual { flex-wrap: wrap; justify-content: center; font-size: 14.4cqw; column-gap: 7cqw; }
+		.kinetic-name__visual { flex-wrap: wrap; justify-content: center; font-size: 12.8cqw; column-gap: 8cqw; }
 		.kinetic-name__word:last-child { font-size: 1.24em; }
 		.hero__actions { gap: .85rem; }
 		.hero__actions .action-link { font-size: .68rem; min-height: 2.7rem; padding: .5rem .85rem; }

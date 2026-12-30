@@ -123,3 +123,7 @@ between daytime and twilight with the existing theme control.
 
 Retro project titles keep a constant font weight on hover and selection so
 line breaks stay stable as the title moves.
+
+The retro hero spells LEE JIA JING in eight rows of square, bevelled tiles.
+Each letter has its own colour and a deep shadow. The narrow I and wider N
+share the same tile size as the rest of the alphabet.
