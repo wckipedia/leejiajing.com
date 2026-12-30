@@ -2,7 +2,11 @@
 	import emailjs from '@emailjs/browser';
 	import { env } from '$env/dynamic/public';
 	import { routeTransition } from '$lib/routeTransition';
-	import { tick } from 'svelte';
+	import { getContext, tick } from 'svelte';
+	import { blockColours } from '$lib/retro';
+
+	const retro = getContext<{ enabled: boolean }>('retro');
+	const heading = 'Start a conversation.';
 
 	const recipientEmail = 'leejiajing76@gmail.com';
 	type FieldName = 'name' | 'title' | 'email' | 'message';
@@ -134,7 +138,20 @@
 		<a class="text-link" href="/" use:routeTransition={{ href: '/', direction: 'to-home' }}>
 			Back home
 		</a>
-		<h1 id="contact-title">Start a conversation.</h1>
+		<h1 id="contact-title" aria-label={heading}>
+			{#if retro.enabled}
+				{#each heading.split(' ') as word, index}
+					{#if index > 0}{' '}{/if}<span class="word" aria-hidden="true">
+						{#each [...word] as letter, position}
+							{@const i = heading.indexOf(` ${word}`) + 1 + position}
+							<span class="coin" style:--i={i} style:--shine={blockColours[i % blockColours.length]}>{letter}</span>
+						{/each}
+					</span>
+				{/each}
+			{:else}
+				{heading}
+			{/if}
+		</h1>
 		<p>
 			Use the form or email
 			<button class="copy-email-button" type="button" onclick={copyEmail}>{recipientEmail}</button>.
@@ -236,3 +253,39 @@
 		</p>
 	{/if}
 </section>
+
+<style>
+	.word { white-space: nowrap; }
+
+	/* Keep the longest word together in the narrow desktop column. */
+	:global(.retro) .contact-page__intro { container-type: inline-size; }
+	:global(.retro) .contact-page__intro h1 { font-size: min(7.5cqw, clamp(1.25rem, 2.9vw, 2.75rem)); }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.coin {
+			display: inline-block;
+			animation: coin-flip 540ms cubic-bezier(.25, .8, .4, 1) calc(300ms + var(--i) * 48ms);
+		}
+
+		:global(.retro) .contact-page__intro > p {
+			animation: colour-split 520ms steps(6) 950ms;
+		}
+	}
+
+	@keyframes coin-flip {
+		0% { transform: translateY(0) rotateY(0); }
+		45% {
+			transform: translateY(-.45em) rotateY(180deg);
+			color: var(--shine);
+			text-shadow: 0 3px var(--edge);
+		}
+		80% { transform: translateY(.05em) rotateY(360deg); }
+		100% { transform: translateY(0) rotateY(360deg); }
+	}
+
+	@keyframes colour-split {
+		0%, 100% { text-shadow: none; }
+		35% { text-shadow: -3px 0 var(--pink), 3px 0 var(--mint); }
+		65% { text-shadow: 1px 0 var(--pink), -1px 0 var(--mint); }
+	}
+</style>

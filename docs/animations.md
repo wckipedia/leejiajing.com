@@ -140,3 +140,9 @@ Reduced motion shows the coloured lines in full.
 Problem, Key decisions and Result reveal in reading order with a coloured
 leading edge that follows each paragraph across line breaks. Text remains
 in the document throughout. Reduced motion and forced colours show it immediately.
+
+### Retro Contact lettering
+
+The heading flips one letter at a time like a row of arcade coins. A short
+pink and mint shadow separates and rejoins behind the email line. Both
+effects play once and are skipped when reduced motion is enabled.
