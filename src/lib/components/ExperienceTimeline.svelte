@@ -30,6 +30,14 @@
 		});
 	}
 
+	// The keyed panel mounts each word once per switch. Keep its timing stable while it falls.
+	function randomiseTile(node: HTMLSpanElement) {
+		const height = 3 + Math.floor(Math.random() * 4);
+		node.style.setProperty('--height', String(height));
+		node.style.setProperty('--delay', `${Math.floor(Math.random() * 8) * 60}ms`);
+		node.style.setProperty('--tile', blockColours[Math.floor(Math.random() * blockColours.length)]);
+	}
+
 	function handleTabKeydown(event: KeyboardEvent) {
 		if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
 			event.preventDefault();
@@ -48,13 +56,12 @@
 	}
 </script>
 
-{#snippet words(text: string, row: number)}
+{#snippet words(text: string)}
 	{#if retro.enabled && drop}
 		{#each text.split(' ') as word, column}
 			{#if column > 0}{' '}{/if}<span
 				class="falling-word"
-				style:--delay={`${row * 32 + (column % 7) * 22}ms`}
-				style:--tile={blockColours[(column + row) % blockColours.length]}
+				use:randomiseTile
 			>{word}</span>
 		{/each}
 	{:else}
@@ -99,19 +106,18 @@
 			role="tabpanel"
 			aria-labelledby={`${activeTab}-tab`}
 		>
-			{#each entries as entry, index (entry.id)}
-				{@const row = index * 3}
+			{#each entries as entry (entry.id)}
 				<article class="history-entry">
 					<div class="history-entry__heading">
 						<div>
-							<h3>{@render words(entry.organization, row)}</h3>
-							<p>{@render words(entry.role, row + 1)}</p>
+							<h3>{@render words(entry.organization)}</h3>
+							<p>{@render words(entry.role)}</p>
 						</div>
-						<p class="history-entry__period">{@render words(entry.period, row)}</p>
+						<p class="history-entry__period">{@render words(entry.period)}</p>
 					</div>
 					<ul>
-						{#each entry.highlights as highlight, line (highlight)}
-							<li>{@render words(highlight, row + line + 2)}</li>
+						{#each entry.highlights as highlight (highlight)}
+							<li>{@render words(highlight)}</li>
 						{/each}
 					</ul>
 				</article>
@@ -126,23 +132,23 @@
 			display: inline-block;
 			max-width: 100%;
 			overflow-wrap: anywhere;
-			animation: land 390ms steps(9) var(--delay) backwards;
+			animation: land calc(var(--height) * 60ms + 120ms) steps(var(--height)) var(--delay) backwards;
 		}
 	}
 
 	@keyframes land {
 		0% {
 			opacity: 0;
-			transform: translateY(-3.5rem);
+			transform: translateY(calc(-16px * var(--height)));
+			animation-timing-function: step-start;
 		}
-		12%, 70% {
-			opacity: 1;
+		1% { opacity: 1; transform: translateY(calc(-16px * var(--height))); }
+		1%, 76%, 90% {
 			color: var(--ink);
 			background: var(--tile);
-			box-shadow: inset 0 2px #fff7, inset 0 -3px #211a4133;
+			box-shadow: inset 0 0 0 1px var(--ink), inset 3px 3px #fff8, inset -3px -3px #211a4155;
 		}
-		72% { transform: translateY(0); }
-		84% { transform: translateY(-5px); }
+		76%, 90% { transform: translateY(0); }
 		100% { transform: none; }
 	}
 </style>

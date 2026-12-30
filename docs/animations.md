@@ -117,9 +117,10 @@ Reduced motion skips the blocks entirely.
 
 ### Retro history tabs
 
-On a tab change, words drop into their final positions in stepped waves.
-Each coloured tile bounces once and fades into plain text. The tabs stay
-still, and reduced motion shows the new content immediately.
+Each tab switch gives the words fresh random colours, start times and drop
+heights. Bevelled tiles fall in 16 px steps and lock into place without a
+bounce. The last tile clears within 900 ms. The tabs and reading order stay
+fixed, and reduced motion shows the new content immediately.
 
 ### Retro Home and Contact navigation
 
