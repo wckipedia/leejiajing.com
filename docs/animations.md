@@ -127,3 +127,10 @@ Rows of blocks sweep left to open Contact and right to return home, including
 browser history and footer links. The route changes while the rows cover the
 content below the sticky navbar. The navbar stays mounted and visible.
 Reduced motion skips the wipe. Normal mode retains its existing transitions.
+
+### Retro project dividers
+
+Segmented lines draw across the boundaries between project rows on hover or
+keyboard focus. Inside the drawer, the dividers draw over 1.25 seconds after
+the block cascade starts clearing. Stacked layouts draw across instead of down.
+Reduced motion shows the coloured lines in full.

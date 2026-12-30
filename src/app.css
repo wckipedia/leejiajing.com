@@ -1899,11 +1899,6 @@ main {
 		will-change: auto;
 	}
 
-	:root.retro .project-details :is(section, li)::before,
-	:root.retro .project-details section::after {
-		transform: none;
-		transition: none;
-	}
 }
 
 :root.retro .history-panel {
@@ -1913,4 +1908,69 @@ main {
 :root.retro .history-panel,
 :root.retro .history-entry {
 	animation: none;
+}
+
+/* Pixel rails draw across project boundaries and through the open drawer. */
+:root.retro .project-index {
+	--rail: #0fa88a;
+	--rail-axis: to right;
+
+	.project-entry:nth-child(3n + 2), .project-details__grid section:nth-child(2) { --rail: #ed6492; }
+	.project-entry:nth-child(3n), .project-details__grid section:nth-child(3) { --rail: #8071ee; }
+	.project-entry + .project-entry {
+		position: relative;
+		border-top: 0;
+	}
+	.project-entry + .project-entry::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		opacity: .6;
+	}
+	.project-decisions li:nth-child(even) { --rail: #0fa88a; }
+	.project-decisions li:nth-child(odd) { --rail: #e59515; }
+	.project-details__grid section + section::before {
+		--rail-axis: to bottom;
+		width: 4px;
+	}
+	.project-entry + .project-entry::before,
+	.project-details__grid section + section::after,
+	.project-decisions li + li::before {
+		height: 4px;
+	}
+	.project-entry + .project-entry::before,
+	.project-details__grid section + section::before,
+	.project-details__grid section + section::after,
+	.project-decisions li + li::before {
+		background: repeating-linear-gradient(var(--rail-axis), var(--rail) 0 9px, transparent 9px 12px);
+		transform: none;
+		transition: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.project-entry + .project-entry:is(:hover, :focus-within)::before {
+			opacity: 1;
+			animation: draw-across 1050ms steps(32) backwards;
+		}
+		.project-details--open .project-details__grid section + section::before,
+		.project-details--open .project-details__grid section + section::after,
+		.project-details--open .project-decisions li + li::before {
+			animation: draw-across 1250ms steps(28) var(--rail-delay, 400ms) backwards;
+		}
+		.project-details--open .project-details__grid section + section::before {
+			animation-name: draw-down;
+		}
+		.project-details--open .project-details__grid section:nth-child(3) { --rail-delay: 580ms; }
+		.project-details--open .project-decisions li:nth-child(odd) { --rail-delay: 720ms; }
+	}
+}
+
+@keyframes draw-across {
+	from { clip-path: inset(0 100% 0 0); }
+	to { clip-path: inset(0); }
+}
+
+@keyframes draw-down {
+	from { clip-path: inset(0 0 100% 0); }
+	to { clip-path: inset(0); }
 }
