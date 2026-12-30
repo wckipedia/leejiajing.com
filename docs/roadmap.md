@@ -22,6 +22,10 @@ This is the source of truth for planned and completed portfolio work.
 - [x] Reorder the homepage narrative around working style, history, projects, and
   resume follow-through.
 
+## Experiments
+
+- [x] Prototype gravity mode on the homepage name for evaluation.
+
 ## Quality
 
 - [x] Verify keyboard behavior for navigation, projects, and career tabs.

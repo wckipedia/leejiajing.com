@@ -22,6 +22,13 @@ home/contact route transition.
   or the window loses focus.
 - Coarse pointers receive the settled static state.
 
+### Gravity mode (experiment)
+
+Five quick clicks, taps or keyboard activations on the name load Matter.js and
+drop the letters into a temporary layer. Drag and release to throw them. They
+return after six idle seconds. Escape, scrolling, resizing or leaving the page
+immediately restores the heading. Reduced motion disables the effect.
+
 The source retains attribution to the CodePen concept that informed the
 interaction.
 

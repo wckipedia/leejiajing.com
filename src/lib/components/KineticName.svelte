@@ -13,6 +13,7 @@
 	} = $props();
 
 	let container: HTMLHeadingElement;
+	let trigger: HTMLButtonElement;
 	let characters: HTMLSpanElement[] = [];
 
 	const words = $derived(text.split(' '));
@@ -31,6 +32,44 @@
 		let interactive = !reduceMotion.matches && !coarsePointer.matches;
 		let interactionBounds: DOMRect | null = null;
 		let pointerTracking = false;
+		let clicks = 0;
+		let lastClick = 0;
+		let session: AbortController | undefined;
+
+		function resetGravity() {
+			session?.abort();
+			session = undefined;
+			container.classList.remove('is-falling');
+			clicks = 0;
+		}
+
+		async function activate(event: MouseEvent) {
+			if (reduceMotion.matches || session) return;
+			clicks = event.timeStamp - lastClick < 700 ? clicks + 1 : 1;
+			lastClick = event.timeStamp;
+			if (clicks < 5) return;
+
+			session = new AbortController();
+			const { signal } = session;
+			window.addEventListener('resize', resetGravity, { signal });
+			window.addEventListener('scroll', resetGravity, { signal });
+			window.addEventListener('blur', resetGravity, { signal });
+			window.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape') resetGravity();
+			}, { signal });
+
+			try {
+				const { dropLetters } = await import('$lib/gravity');
+				if (signal.aborted) return;
+				handlePointerLeave();
+				container.classList.add('is-falling', 'intro-complete');
+				signal.addEventListener('abort', dropLetters(characters, resetGravity));
+			} catch (error) {
+				if (signal.aborted) return;
+				resetGravity();
+				console.warn('Gravity mode unavailable', error);
+			}
+		}
 
 		function applyBaseState() {
 			for (const character of characters) {
@@ -83,7 +122,7 @@
 		}
 
 		function startAnimation() {
-			if (!animationFrame && interactive && visible && !document.hidden) {
+			if (!session && !animationFrame && interactive && visible && !document.hidden) {
 				animationFrame = requestAnimationFrame(animate);
 			}
 		}
@@ -132,11 +171,14 @@
 
 		function handleVisibilityChange() {
 			if (document.hidden) {
+				resetGravity();
 				handlePointerLeave();
 			}
 		}
 
 		function handleMotionPreference() {
+			trigger.disabled = reduceMotion.matches;
+			if (reduceMotion.matches) resetGravity();
 			interactive = !reduceMotion.matches && !coarsePointer.matches;
 			if (!interactive) {
 				stopAnimation();
@@ -156,6 +198,8 @@
 		);
 		intersectionObserver.observe(container);
 
+		trigger.disabled = reduceMotion.matches;
+		trigger.addEventListener('click', activate);
 		container.addEventListener('pointerenter', handlePointerEnter);
 		container.addEventListener('pointermove', handlePointerMove);
 		container.addEventListener('pointerleave', handlePointerLeave);
@@ -169,6 +213,8 @@
 		measureCharacters();
 
 		return () => {
+			resetGravity();
+			trigger.removeEventListener('click', activate);
 			stopAnimation();
 			resizeObserver.disconnect();
 			intersectionObserver.disconnect();
@@ -186,8 +232,7 @@
 </script>
 
 <h1 {id} bind:this={container} class={`kinetic-name ${className}`} aria-label={text}>
-	<span class="sr-only">{text}</span>
-	<span class="kinetic-name__visual" aria-hidden="true">
+	<button bind:this={trigger} type="button" class="kinetic-name__visual" aria-label={text}>
 		{#each words as word, wordIndex (`${word}-${wordIndex}`)}
 			<span class="kinetic-name__word">
 				{#each [...word] as character, characterIndex (`${wordIndex}-${characterIndex}`)}
@@ -200,5 +245,5 @@
 				{/each}
 			</span>
 		{/each}
-	</span>
+	</button>
 </h1>
