@@ -32,6 +32,12 @@ immediately restores the heading. Reduced motion disables the effect.
 The source retains attribution to the CodePen concept that informed the
 interaction.
 
+## Letter Leap
+
+Enter ↑ ↑ ↓ ↓ ← → ← → B A outside a form field to open the arcade.
+The game loads on demand and waits for an explicit start. Space, Up or a
+tap starts a run or jumps. Motion stops on a miss, a win or closing the dialog.
+
 ## Project disclosure
 
 - Only one project may be open at a time.

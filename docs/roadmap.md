@@ -25,6 +25,7 @@ This is the source of truth for planned and completed portfolio work.
 ## Experiments
 
 - [x] Prototype gravity mode on the homepage name for evaluation.
+- [x] Add Letter Leap, a hidden arcade game unlocked by the Konami code.
 
 ## Quality
 
