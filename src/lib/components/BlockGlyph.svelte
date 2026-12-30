@@ -33,10 +33,8 @@
 	});
 </script>
 
-<svg viewBox={`-2 -2 ${width} 88`} width={`${width / 54}em`} height="100%" aria-hidden="true" class:assembling>
-	{#if !assembling}
-		<path d={pieces.map(p => p.faces('m-1.5 -1.5h13v17h-13Z')).join('')} fill="#211a41" />
-	{/if}
+<svg viewBox={`-2 -2 ${width} 88`} width={`${width / 54}em`} height="100%" aria-hidden="true" class:assembling style:--count={pieces.length}>
+	<path class="depth" d={pieces.map(p => p.faces('m-1.5 -1.5h13v17h-13Z')).join('')} fill="#211a41" />
 	{#each pieces as piece, i}
 		<g
 			style:--piece={i}
@@ -54,13 +52,27 @@
 
 <style>
 	@media (prefers-reduced-motion: no-preference) {
-		.assembling { overflow: visible; }
+		.assembling {
+			overflow: visible;
+			--first-drop: calc(320ms + var(--character-index) * 105ms);
+			--interval: 220ms;
+			--fall-time: 460ms;
+		}
+		.assembling .depth {
+			animation: settle-shadow 320ms ease-out backwards;
+			animation-delay: calc(var(--first-drop) + (var(--count) - 1) * var(--interval) + var(--fall-time));
+		}
 		.assembling g {
 			transform-box: fill-box;
 			transform-origin: center;
-			animation: place 460ms linear backwards;
-			animation-delay: calc(320ms + var(--character-index) * 105ms + var(--piece) * 220ms);
+			animation: place var(--fall-time) linear backwards;
+			animation-delay: calc(var(--first-drop) + var(--piece) * var(--interval));
 		}
+	}
+
+	@keyframes settle-shadow {
+		from { opacity: 0; }
+		to { opacity: 1; }
 	}
 
 	@keyframes place {
