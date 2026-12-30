@@ -1,6 +1,11 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
+	import Landscape from '$lib/components/Landscape.svelte';
+	import { Download, ArrowUpRight } from '@lucide/svelte';
 	import { education, projects, work } from '$lib/data/portfolio';
 	import { ExperienceTimeline, KineticName, ProjectAccordion } from '$lib/components';
+
+	const retro = getContext<{ enabled: boolean }>('retro');
 
 	const personSchema = {
 		'@context': 'https://schema.org',
@@ -33,8 +38,11 @@
 </svelte:head>
 
 <section class="hero" aria-labelledby="hero-name">
+	{#if retro.enabled}<Landscape />{/if}
 	<div class="hero__inner">
-		<KineticName id="hero-name" text="Lee Jia Jing" />
+		{#key retro.enabled}
+			<KineticName id="hero-name" text="Lee Jia Jing" retro={retro.enabled} />
+		{/key}
 
 		<div class="hero__support">
 			<p class="hero__statement">
@@ -43,10 +51,10 @@
 
 			<div class="hero__actions" aria-label="Primary links">
 				<a class="action-link action-link--primary" href="/resume.pdf" download="Lee_Jia_Jing_Resume.pdf">
-					Download resume
+					{#if retro.enabled}<Download size={19} />{/if} Download resume
 				</a>
 				<a class="action-link" href="https://github.com/wckipedia" target="_blank" rel="noreferrer">
-					GitHub
+					GitHub {#if retro.enabled}<ArrowUpRight size={19} />{/if}
 				</a>
 				<a
 					class="action-link"
@@ -54,7 +62,7 @@
 					target="_blank"
 					rel="noreferrer"
 				>
-					LinkedIn
+					LinkedIn {#if retro.enabled}<ArrowUpRight size={19} />{/if}
 				</a>
 			</div>
 		</div>

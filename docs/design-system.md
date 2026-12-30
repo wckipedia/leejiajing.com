@@ -112,3 +112,10 @@ are intentionally excluded.
 - History: Work-first accessible tabs inside a shared surface.
 - Projects: equal-weight, single-open accordion.
 - Contact: visible labels and complete EmailJS states.
+
+## Retro portfolio experiment
+
+The preview uses an original block alphabet for the name, Jersey 10 for
+headings and controls, and Space Grotesk for longer copy. Gold, mint and
+pink buttons have dark outlines and stepped shadows. The landscape switches
+between daytime and twilight with the existing theme control.

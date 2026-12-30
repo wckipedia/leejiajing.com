@@ -27,17 +27,22 @@ export function dropLetters(characters: HTMLElement[], finish: () => void) {
 		const rect = character.getBoundingClientRect();
 		const glyph = character.textContent!.trim();
 		const node = document.createElement('span');
-		node.textContent = glyph;
+		if (character.firstElementChild) {
+			node.style.color = character.style.color;
+			node.append(character.firstElementChild.cloneNode(true));
+		} else {
+			node.textContent = glyph;
+		}
 		layer.append(node);
 		const x = rect.left + rect.width / 2;
 		const y = rect.top + rect.height / 2;
 		// Lowercase bowls sit below the centre of the line box.
-		const offset = rect.height * (glyph === 'g' ? 0.22 : 'ea'.includes(glyph) ? 0.12 : 0);
+		const offset = rect.height * (glyph === 'g' ? 0.22 : /^[ea]$/.test(glyph) ? 0.12 : 0);
 		const body = Bodies.rectangle(
 			x,
 			y + offset,
 			rect.width,
-			rect.height * ('ea'.includes(glyph) ? 0.63 : 0.82),
+			glyph ? rect.height * (/^[ea]$/.test(glyph) ? 0.63 : 0.82) : rect.height,
 			{
 				restitution: 0.49,
 				friction: 0.55,

@@ -1,13 +1,16 @@
 <script lang="ts">
+	import BlockGlyph from './BlockGlyph.svelte';
 	import { onMount } from 'svelte';
 
 	// Interaction concept adapted from https://codepen.io/JuanFuentes/full/rgXKGQ
 	let {
 		text,
+		retro = false,
 		id,
 		class: className = ''
 	}: {
 		text: string;
+		retro?: boolean;
 		id?: string;
 		class?: string;
 	} = $props();
@@ -17,8 +20,7 @@
 	let characters: HTMLSpanElement[] = [];
 
 	const words = $derived(text.split(' '));
-	const baseWeight = 650;
-	const baseWidthScale = 1;
+	const colours = ['#ff575e', '#ff9235', '#ffdf39', '#52eb95', '#50e5ff', '#9985ff', '#ff78c4', '#ffce35', '#48f2ba', '#56aeff'];
 
 	onMount(() => {
 		characters = Array.from(container.querySelectorAll<HTMLSpanElement>('.kinetic-name__character'));
@@ -73,8 +75,8 @@
 
 		function applyBaseState() {
 			for (const character of characters) {
-				character.style.fontVariationSettings = `'wght' ${baseWeight}`;
-				character.style.transform = `scaleX(${baseWidthScale})`;
+				character.style.fontVariationSettings = '';
+				character.style.transform = '';
 			}
 		}
 
@@ -111,11 +113,13 @@
 
 				const distance = Math.hypot(cursor.x - center.x, cursor.y - center.y);
 				const proximity = Math.max(0, 1 - distance / influence);
-				const weight = 500 + proximity * 200;
-				const widthScale = 0.88 + proximity * 0.28;
 
-				character.style.fontVariationSettings = `'wght' ${weight.toFixed(0)}`;
-				character.style.transform = `scaleX(${widthScale.toFixed(3)})`;
+				if (retro) {
+					character.style.transform = `translateY(${-12 * proximity}px) scale(${1 + proximity * 0.045})`;
+				} else {
+					character.style.fontVariationSettings = `'wght' ${Math.round(500 + proximity * 200)}`;
+					character.style.transform = `scaleX(${0.88 + proximity * 0.28})`;
+				}
 			});
 
 			animationFrame = requestAnimationFrame(animate);
@@ -238,9 +242,10 @@
 				{#each [...word] as character, characterIndex (`${wordIndex}-${characterIndex}`)}
 					<span
 						class="kinetic-name__character"
-						style={`--character-index: ${wordIndex * 4 + characterIndex}`}
+						style:--character-index={wordIndex * (retro ? 3 : 4) + characterIndex}
+						style:color={retro ? colours[wordIndex * 3 + characterIndex] : undefined}
 					>
-						{character}
+						{#if retro}<BlockGlyph letter={character} />{:else}{character}{/if}
 					</span>
 				{/each}
 			</span>

@@ -77,7 +77,7 @@ tap starts a run or jumps. Motion stops on a miss, a win or closing the dialog.
 - Project footer links use a transform-based underline reveal on hover and
   keyboard focus.
 - Pressed actions move down by 1px.
-- Theme changes are immediate so the interface never becomes temporarily unreadable.
+- Each regular theme click starts a 180 ms colour transition immediately.
 
 ## Reduced motion
 
@@ -96,3 +96,14 @@ Under `prefers-reduced-motion: reduce`:
 - Do not continuously measure layout.
 - Stop requestAnimationFrame work when the interaction is inactive.
 - Do not add GSAP, smooth scrolling, WebGL, or another motion dependency.
+
+## Retro portfolio experiment
+
+Five activations of Light/Dark spaced at most 600 ms apart toggle retro mode and return
+the visitor to the top of the page. A staggered block wipe covers the design change. The theme persists across client-side
+navigation and resets on reload. The original design is the default.
+
+The block title replaces the variable-weight intro with staggered drops and
+a small lift near the pointer. Gravity mode uses the same SVG glyphs.
+Clouds drift continuously at different speeds and stars twinkle independently. The landscape robot hops on hover or
+focus and opens Letter Leap on activation. Reduced motion keeps the scene still.

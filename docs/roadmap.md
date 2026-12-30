@@ -24,6 +24,8 @@ This is the source of truth for planned and completed portfolio work.
 
 ## Experiments
 
+- [x] Hide the pixel landscape, block title and touch access to Letter Leap behind five quick taps on Light/Dark.
+
 - [x] Prototype gravity mode on the homepage name for evaluation.
 - [x] Add Letter Leap, a hidden arcade game unlocked by the Konami code.
 

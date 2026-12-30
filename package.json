@@ -25,6 +25,7 @@
 	},
 	"dependencies": {
 		"@emailjs/browser": "^4.4.1",
+		"@fontsource/jersey-10": "^6.0.0",
 		"@lucide/svelte": "^1.17.0",
 		"clsx": "^2.1.1",
 		"matter-js": "^0.20.0",
