@@ -51,8 +51,11 @@
 	}
 	const portrait = sprite(head);
 	const body = sprite(hoodie);
+	const lifted = sprite(hoodie.map((row, i) => i < 3 ? row : '......' + row.slice(6, 13)));
+	const startled = sprite(head.map((row, i) => i === 14 ? '.....kddsskkssdk....' : row));
+	let dragging = $state(false);
 	const legs = [stand, stride, leap, duck].map(sprite);
-	let player: HTMLDivElement;
+	let player: HTMLButtonElement;
 	const controls = [
 		['ArrowLeft', 'Move left', 'M9 1H6V3H4V5H2V7H0V9H2V11H4V13H6V15H9V10H16V6H9Z'],
 		['ArrowRight', 'Move right', 'M7 1H10V3H12V5H14V7H16V9H14V11H12V13H10V15H7V10H0V6H7Z'],
@@ -61,6 +64,7 @@
 	];
 	let x = $state(0);
 	let height = $state(0);
+	const dangling = $derived(dragging && height > 5);
 	let facing = $state(1);
 	let pose = $state(0);
 
@@ -107,7 +111,7 @@
 			frame = height || (direction && !crouch) ? requestAnimationFrame(move) : 0;
 		}
 		function start() {
-			if (frame) return;
+			if (frame || dragging) return;
 			last = performance.now() - 16;
 			move(performance.now());
 		}
@@ -147,7 +151,33 @@
 				start();
 			};
 		}
+		let grab: { id: number; left: number; top: number; x: number; height: number } | undefined;
+		player.onpointerdown = event => {
+			if (event.button !== 0 || grab) return;
+			player.setPointerCapture(event.pointerId);
+			grab = { id: event.pointerId, left: event.clientX, top: event.clientY, x, height };
+		};
+		player.onpointermove = event => {
+			if (!grab || event.pointerId !== grab.id) return;
+			const dx = event.clientX - grab.left;
+			const dy = event.clientY - grab.top;
+			if (!dragging && Math.hypot(dx, dy) < 5) return;
+			dragging = true;
+			cancelAnimationFrame(frame);
+			frame = velocity = 0;
+			x = Math.max(0, Math.min(limit, grab.x + dx));
+			height = Math.max(0, Math.min(player.offsetTop, grab.height - dy));
+			pose = height ? 1 : 0;
+		};
+		player.onlostpointercapture = event => {
+			if (event.pointerId !== grab?.id) return;
+			grab = undefined;
+			dragging = false;
+			start();
+		};
 		function reset() {
+			grab = undefined;
+			dragging = false;
 			inputs.clear();
 			cancelAnimationFrame(frame);
 			frame = velocity = height = pose = 0;
@@ -177,14 +207,25 @@
 
 <div class="stage">
 	<LuckyBox bind:this={box} />
-	<div class="player" bind:this={player}
+	<button type="button" class="player" aria-label="Jia Jing" class:dragging bind:this={player}
 		style:transform="translate({Math.round(x)}px, {-Math.round(height)}px) scaleX({facing})">
 		<svg aria-hidden="true" viewBox="0 0 20 27" shape-rendering="crispEdges">
 			{@render layer(legs[pose], pose === 3 ? 24 : 22)}
-			{@render layer(body, pose === 3 ? 16 : 14)}
-			{@render layer(portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
+			{@render layer(dangling ? lifted : body, pose === 3 ? 16 : 14)}
+			{@render layer(dangling ? startled : portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
+			{#if dangling}
+				{#each [false, true] as right}
+					<g transform={right ? 'translate(19 0) scale(-1 1)' : undefined}>
+						<g class="arm" class:right>
+							<path fill="#0c0c14" d="M7 16H1V15H-2V20H7Z"/>
+							<path fill="#494957" d="M1 17H6V18H1Z"/>
+							<path fill="#ffbf90" d="M-2 16H0V19H-2Z"/>
+						</g>
+					</g>
+				{/each}
+			{/if}
 		</svg>
-	</div>
+	</button>
 	<div class="controls" role="group" aria-label="Character controls">
 		{#each controls as [key, label, path]}
 			<button type="button" value={key} aria-label={label}>
@@ -195,7 +236,27 @@
 </div>
 
 <style>
-	.player svg { display: block; width: 100%; }
+	.arm { transform-origin: 6px 18px; transform: rotate(50deg); }
+	@media (prefers-reduced-motion: no-preference) {
+		.arm { animation: flail 170ms steps(4) infinite alternate; }
+		.arm.right { animation-delay: -170ms; }
+	}
+	@keyframes flail {
+		from { transform: rotate(-45deg); }
+		to { transform: rotate(60deg); }
+	}
+	.player {
+		background: transparent;
+		border: 0;
+		padding: 0;
+		cursor: grab;
+		touch-action: none;
+		pointer-events: auto;
+		user-select: none;
+		-webkit-touch-callout: none;
+	}
+	.player.dragging { cursor: grabbing; z-index: 2; }
+	.player svg { overflow: visible; display: block; width: 100%; }
 	.stage { --floor: min(3.3vw, 4.8%); z-index: 1; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 	.controls { display: none; }
 	@media (any-pointer: coarse), (max-width: 700px) {
@@ -206,7 +267,7 @@
 			gap: 10px;
 			z-index: 1;
 		}
-		button {
+		.controls button {
 			pointer-events: auto;
 			touch-action: none;
 			user-select: none;
@@ -220,9 +281,9 @@
 			box-shadow: 0 4px #211a41;
 			fill: #211a41;
 		}
-		button:nth-child(3) { margin-left: auto; background: #ff90cb; }
-		button:last-child { background: #ffdd52; }
-		button:active { transform: translateY(4px); box-shadow: none; }
+		.controls button:nth-child(3) { margin-left: auto; background: #ff90cb; }
+		.controls button:last-child { background: #ffdd52; }
+		.controls button:active { transform: translateY(4px); box-shadow: none; }
 	}
 	.player {
 		position: absolute;
