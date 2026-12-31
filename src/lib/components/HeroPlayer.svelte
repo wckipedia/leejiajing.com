@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import LuckyBox from './LuckyBox.svelte';
+
+	let box: LuckyBox;
 
 	const palette: Record<string, string> = {
 		k: '#181429', h: '#302d40', l: '#565168', s: '#ffbf90', d: '#d98267',
@@ -49,7 +52,7 @@
 	const portrait = sprite(head);
 	const body = sprite(hoodie);
 	const legs = [stand, stride, leap, duck].map(sprite);
-	let player: SVGSVGElement;
+	let player: HTMLDivElement;
 	const controls = [
 		['ArrowLeft', 'Move left', 'M9 1H6V3H4V5H2V7H0V9H2V11H4V13H6V15H9V10H16V6H9Z'],
 		['ArrowRight', 'Move right', 'M7 1H10V3H12V5H14V7H16V9H14V11H12V13H10V15H7V10H0V6H7Z'],
@@ -93,7 +96,12 @@
 			if (!crouch) x = Math.max(0, Math.min(limit, x + direction * 280 * dt));
 			distance += Math.abs(x - before);
 			velocity -= 1800 * dt;
-			height = Math.max(0, height + velocity * dt);
+			const next = Math.max(0, height + velocity * dt);
+			if (velocity > 0 && box.bump(x + player.clientWidth / 2, player.offsetTop - height, player.offsetTop - next)) {
+				velocity = 0;
+			} else {
+				height = next;
+			}
 			if (!height) velocity = 0;
 			pose = height ? 2 : crouch ? 3 : x !== before ? Math.floor(distance / 26) % 2 : 0;
 			frame = height || (direction && !crouch) ? requestAnimationFrame(move) : 0;
@@ -122,7 +130,7 @@
 		function release(event: KeyboardEvent) {
 			if (inputs.delete(event.key)) start();
 		}
-		for (const button of stage.querySelectorAll('button')) {
+		for (const button of stage.querySelectorAll<HTMLButtonElement>('.controls button')) {
 			const key = button.value;
 			button.onpointerdown = event => {
 				if (event.button !== 0) return;
@@ -168,12 +176,15 @@
 {/snippet}
 
 <div class="stage">
-	<svg aria-hidden="true" bind:this={player} viewBox="0 0 20 27" shape-rendering="crispEdges"
+	<LuckyBox bind:this={box} />
+	<div class="player" bind:this={player}
 		style:transform="translate({Math.round(x)}px, {-Math.round(height)}px) scaleX({facing})">
-		{@render layer(legs[pose], pose === 3 ? 24 : 22)}
-		{@render layer(body, pose === 3 ? 16 : 14)}
-		{@render layer(portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
-	</svg>
+		<svg aria-hidden="true" viewBox="0 0 20 27" shape-rendering="crispEdges">
+			{@render layer(legs[pose], pose === 3 ? 24 : 22)}
+			{@render layer(body, pose === 3 ? 16 : 14)}
+			{@render layer(portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
+		</svg>
+	</div>
 	<div class="controls" role="group" aria-label="Character controls">
 		{#each controls as [key, label, path]}
 			<button type="button" value={key} aria-label={label}>
@@ -184,7 +195,8 @@
 </div>
 
 <style>
-	.stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+	.player svg { display: block; width: 100%; }
+	.stage { --floor: min(3.3vw, 4.8%); z-index: 1; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 	.controls { display: none; }
 	@media (any-pointer: coarse), (max-width: 700px) {
 		.controls {
@@ -212,14 +224,15 @@
 		button:last-child { background: #ffdd52; }
 		button:active { transform: translateY(4px); box-shadow: none; }
 	}
-	.stage > svg {
+	.player {
 		position: absolute;
 		left: 0;
-		bottom: min(3.3vw, 4.8%);
+		bottom: var(--floor);
 		width: 60px;
 	}
 	@media (max-width: 700px) {
 		.controls { bottom: calc(3% + 62px); }
-		.stage > svg { bottom: 3%; width: 40px; }
+		.stage { --floor: 3%; }
+		.player { width: 40px; }
 	}
 </style>
