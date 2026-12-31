@@ -50,6 +50,12 @@
 	const body = sprite(hoodie);
 	const legs = [stand, stride, leap, duck].map(sprite);
 	let player: SVGSVGElement;
+	const controls = [
+		['ArrowLeft', 'Move left', 'M9 1H6V3H4V5H2V7H0V9H2V11H4V13H6V15H9V10H16V6H9Z'],
+		['ArrowRight', 'Move right', 'M7 1H10V3H12V5H14V7H16V9H14V11H12V13H10V15H7V10H0V6H7Z'],
+		['ArrowDown', 'Crouch', 'M6 0H10V7H15V10H13V12H11V14H9V16H7V14H5V12H3V10H1V7H6Z'],
+		['ArrowUp', 'Jump', 'M6 16H10V9H15V6H13V4H11V2H9V0H7V2H5V4H3V6H1V9H6Z']
+	];
 	let x = $state(0);
 	let height = $state(0);
 	let facing = $state(1);
@@ -57,7 +63,11 @@
 
 	onMount(() => {
 		const stage = player.parentElement!;
-		const keys = new Set<string>();
+		const inputs = new Map<string | number, string>();
+		function held(key: string) {
+			for (const value of inputs.values()) if (value === key) return true;
+			return false;
+		}
 		let limit = 0;
 		let velocity = 0;
 		let frame = 0;
@@ -76,8 +86,8 @@
 		function move(time: number) {
 			const dt = Math.min(.04, (time - last) / 1000);
 			last = time;
-			const crouch = keys.has('ArrowDown') && !height && !velocity;
-			const direction = Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'));
+			const crouch = held('ArrowDown') && !height && !velocity;
+			const direction = Number(held('ArrowRight')) - Number(held('ArrowLeft'));
 			if (direction) facing = direction;
 			const before = x;
 			if (!crouch) x = Math.max(0, Math.min(limit, x + direction * 280 * dt));
@@ -102,15 +112,35 @@
 			if (floor < player.clientHeight + 80 || floor > innerHeight + 1) return;
 			event.preventDefault();
 			if (event.repeat) return;
-			keys.add(event.key);
-			if (event.key === 'ArrowUp' && !height) velocity = 620;
+			hold(event.key, event.key);
+		}
+		function hold(id: string | number, key: string) {
+			inputs.set(id, key);
+			if (key === 'ArrowUp' && !height) velocity = 620;
 			start();
 		}
 		function release(event: KeyboardEvent) {
-			if (keys.delete(event.key)) start();
+			if (inputs.delete(event.key)) start();
+		}
+		for (const button of stage.querySelectorAll('button')) {
+			const key = button.value;
+			button.onpointerdown = event => {
+				if (event.button !== 0) return;
+				button.setPointerCapture(event.pointerId);
+				hold(event.pointerId, key);
+			};
+			button.onlostpointercapture = event => {
+				if (inputs.delete(event.pointerId)) start();
+			};
+			button.onclick = event => {
+				if (event.detail !== 0) return;
+				hold(key, key);
+				inputs.delete(key);
+				start();
+			};
 		}
 		function reset() {
-			keys.clear();
+			inputs.clear();
 			cancelAnimationFrame(frame);
 			frame = velocity = height = pose = 0;
 		}
@@ -137,21 +167,59 @@
 	</g>
 {/snippet}
 
-<svg bind:this={player} viewBox="0 0 20 27" shape-rendering="crispEdges"
-	style:transform="translate({Math.round(x)}px, {-Math.round(height)}px) scaleX({facing})">
-	{@render layer(legs[pose], pose === 3 ? 24 : 22)}
-	{@render layer(body, pose === 3 ? 16 : 14)}
-	{@render layer(portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
-</svg>
+<div class="stage">
+	<svg aria-hidden="true" bind:this={player} viewBox="0 0 20 27" shape-rendering="crispEdges"
+		style:transform="translate({Math.round(x)}px, {-Math.round(height)}px) scaleX({facing})">
+		{@render layer(legs[pose], pose === 3 ? 24 : 22)}
+		{@render layer(body, pose === 3 ? 16 : 14)}
+		{@render layer(portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
+	</svg>
+	<div class="controls" role="group" aria-label="Character controls">
+		{#each controls as [key, label, path]}
+			<button type="button" value={key} aria-label={label}>
+				<svg viewBox="0 0 16 16" width="20" aria-hidden="true"><path d={path} /></svg>
+			</button>
+		{/each}
+	</div>
+</div>
 
 <style>
-	svg {
+	.stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+	.controls { display: none; }
+	@media (any-pointer: coarse), (max-width: 700px) {
+		.controls {
+			position: absolute;
+			inset: auto 4% calc(min(3.3vw, 4.8%) + 90px);
+			display: flex;
+			gap: 10px;
+			z-index: 1;
+		}
+		button {
+			pointer-events: auto;
+			touch-action: none;
+			user-select: none;
+			-webkit-touch-callout: none;
+			display: grid;
+			place-items: center;
+			width: 46px;
+			height: 44px;
+			border: 3px solid #211a41;
+			background: #fffdf2;
+			box-shadow: 0 4px #211a41;
+			fill: #211a41;
+		}
+		button:nth-child(3) { margin-left: auto; background: #ff90cb; }
+		button:last-child { background: #ffdd52; }
+		button:active { transform: translateY(4px); box-shadow: none; }
+	}
+	.stage > svg {
 		position: absolute;
 		left: 0;
 		bottom: min(3.3vw, 4.8%);
 		width: 60px;
 	}
 	@media (max-width: 700px) {
-		svg { bottom: 3%; width: 40px; }
+		.controls { bottom: calc(3% + 62px); }
+		.stage > svg { bottom: 3%; width: 40px; }
 	}
 </style>

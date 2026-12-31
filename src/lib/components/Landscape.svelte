@@ -59,8 +59,8 @@
 			</g>
 		{/each}
 	</svg>
-	<HeroPlayer />
 </div>
+<HeroPlayer />
 
 <style>
 	.scenery {

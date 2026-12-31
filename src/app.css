@@ -1807,6 +1807,9 @@ main {
 	}
 	.hero { position: relative; }
 	.hero__inner { justify-content: center; padding-block: 5rem max(8rem, 20svh); }
+	@media (any-pointer: coarse) and (min-width: 701px) {
+		.hero__inner { padding-bottom: max(12rem, 20svh); }
+	}
 	.kinetic-name { line-height: 0; }
 	.kinetic-name__visual {
 		transform: none;
@@ -1857,7 +1860,7 @@ main {
 	.history-tabs button[aria-selected='true'] { background: var(--mint); color: var(--ink); }
 	.site-footer { background: var(--surface); border-top: 3px solid var(--edge); }
 	@media (max-width: 700px) {
-		.hero__inner { padding-block: 4rem 8rem; }
+		.hero__inner { padding-block: 4rem 10rem; }
 		.kinetic-name__visual { flex-wrap: wrap; justify-content: center; font-size: 12.5cqw; column-gap: 8cqw; }
 		.kinetic-name__word:last-child { font-size: 1.24em; }
 		.kinetic-name__word:last-child:has(.assembling) { clip-path: inset(-3cqw -1em -1em); }
