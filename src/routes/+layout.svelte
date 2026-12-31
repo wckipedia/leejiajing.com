@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Wardrobe } from '$lib/wardrobe.svelte';
 	import RetroWipe from '$lib/components/RetroWipe.svelte';
 	import { setContext, tick, type Snippet } from 'svelte';
 	import { onNavigate } from '$app/navigation';
@@ -9,6 +10,7 @@
 
 	const retro = $state({ enabled: false });
 	setContext('retro', retro);
+	setContext('wardrobe', new Wardrobe());
 	setContext('toggleRetro', toggleRetro);
 
 	let wipe: RetroWipe;

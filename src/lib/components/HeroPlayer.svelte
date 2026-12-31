@@ -1,12 +1,16 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { getContext, onMount } from 'svelte';
 	import LuckyBox from './LuckyBox.svelte';
 
+	import Costume from './Costume.svelte';
+	import type { Wardrobe } from '$lib/wardrobe.svelte';
+
+	const wardrobe = getContext<Wardrobe>('wardrobe');
 	let box: LuckyBox;
 
 	const palette: Record<string, string> = {
 		k: '#181429', h: '#302d40', l: '#565168', s: '#ffbf90', d: '#d98267',
-		m: '#a84946', w: '#fffbea', g: '#68617a', p: '#22232c', r: '#0c0c14', a: '#494957', b: '#394174'
+		m: '#a84946', w: '#fffbea', g: '#68617a', p: 'var(--cloth)', r: 'var(--seam)', a: 'var(--trim)', b: '#394174'
 	};
 	const head = [
 		'.......kk..kk.......',
@@ -256,8 +260,9 @@
 {/snippet}
 
 <div class="stage">
-	<LuckyBox bind:this={box} />
+	<LuckyBox bind:this={box} {wardrobe} />
 	<button type="button" class="player" aria-label="Cheer on Jia Jing" class:dragging bind:this={player}
+		style:--cloth={wardrobe.colours[0]} style:--seam={wardrobe.colours[1]} style:--trim={wardrobe.colours[2]}
 		style:transform="translate({Math.round(x)}px, {-Math.round(height)}px) scaleX({facing})">
 		<svg aria-hidden="true" style:--lean={dangling ? tilt * facing + "deg" : "0deg"} viewBox="0 0 20 27" shape-rendering="crispEdges">
 			{#if dangling}
@@ -277,8 +282,11 @@
 				{@render layer(body, pose === 3 ? 16 : 14)}
 				{@render layer(portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
 			{/if}
+			<g transform="translate(0 {pose === 3 ? 5 : pose === 1 && !dangling ? 1 : 0})">
+				<Costume outfit={wardrobe.outfit} />
+			</g>
 			{#if cheering}
-				<g class="heart">
+				<g class="heart" style:translate={wardrobe.unlocked ? "0 -8px" : undefined}>
 					<path fill="#211a41" d="M5 -11H9V-10H11V-11H15V-10H16V-6H15V-5H14V-4H13V-3H12V-2H11V-1H9V-2H8V-3H7V-4H6V-5H5V-6H4V-10H5Z"/>
 					<path fill="#ff3871" d="M5 -10H9V-9H11V-10H15V-6H14V-5H13V-4H12V-3H11V-2H9V-3H8V-4H7V-5H6V-6H5Z"/>
 					<path fill="white" d="M6 -9H8V-8H7V-7H6Z"/>

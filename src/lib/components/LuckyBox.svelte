@@ -1,17 +1,25 @@
 <script lang="ts">
+	import type { Wardrobe } from '$lib/wardrobe.svelte';
+
+	let { wardrobe }: { wardrobe: Wardrobe } = $props();
 	let box: HTMLButtonElement;
 	let hits = $state(0);
+
+	function hit() {
+		hits++;
+		wardrobe.hit();
+	}
 
 	export function bump(centre: number, previous: number, next: number) {
 		if (Math.abs(centre - box.offsetLeft - box.offsetWidth / 2) > box.offsetWidth * .8) return false;
 		const underside = box.offsetTop + box.offsetHeight;
 		if (previous < underside || next > underside) return false;
-		hits++;
+		hit();
 		return true;
 	}
 </script>
 
-<button bind:this={box} aria-label="Pop a lucky coin" onclick={() => hits++}>
+<button bind:this={box} aria-label={wardrobe.unlocked ? 'Change outfit' : 'Pop a lucky coin'} onclick={hit}>
 	{#key hits}
 		<svg class:bumped={hits > 0} viewBox="0 0 18 18" shape-rendering="crispEdges" aria-hidden="true">
 			<path fill="#211a41" d="M1 0H17V1H18V17H17V18H1V17H0V1H1Z"/>
@@ -20,6 +28,9 @@
 			<path fill="#fff897" d="M1 1H16V2H2V14H1Z"/>
 			<path fill="#712344" d="M3 3h1v1H3ZM14 3h1v1h-1ZM3 12h1v1H3ZM14 12h1v1h-1ZM6 4h6v1h1v3h-2v1h-1v1H8V8h1V7h2V6H7v1H5V5h1ZM8 11h2v2H8Z"/>
 		</svg>
+		{#if hits && wardrobe.unlocked}
+			<span class="label" class:rare={wardrobe.outfit === 'Golden hoodie'}>{wardrobe.outfit}</span>
+		{/if}
 		{#if hits}
 			<svg class="coin" viewBox="0 0 14 16" shape-rendering="crispEdges" aria-hidden="true">
 				<path fill="#552342" d="M4 0H10V1H12V3H13V13H12V15H10V16H4V15H2V13H1V3H2V1H4Z"/>
@@ -30,6 +41,7 @@
 		{/if}
 	{/key}
 </button>
+<span class="sr-only" role="status">{wardrobe.unlocked ? wardrobe.outfit : ''}</span>
 
 <style>
 	button {
@@ -49,6 +61,25 @@
 	svg { display: block; width: 100%; }
 	.bumped { animation: bump 230ms ease-out; }
 	.coin { position: absolute; bottom: 100%; left: 20%; width: 60%; animation: pop 650ms ease-out both; }
+	.label {
+		position: absolute;
+		bottom: 95%;
+		left: 110%;
+		font: 700 16px/1 var(--pixel);
+		white-space: nowrap;
+		background: #fffdf2;
+		color: #211a41;
+		padding: 5px 9px;
+		border: 3px solid;
+		box-shadow: 3px 3px #211a41;
+		animation: reveal 1.5s both;
+		pointer-events: none;
+	}
+	.rare { background: #ffdf39; }
+	@keyframes reveal {
+		0%, 100% { opacity: 0; }
+		10%, 85% { opacity: 1; }
+	}
 	@keyframes bump { 40% { transform: translateY(-9px); } }
 	@keyframes pop {
 		0% { opacity: 0; transform: translateY(40%); }

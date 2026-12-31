@@ -95,6 +95,14 @@ letter lands. The second line on phones has its own drop area. Reduced motion sk
 the assembly.
 Clouds drift continuously at different speeds and stars twinkle independently. Reduced motion keeps the scene still.
 
+### Mystery wardrobe
+
+Five lucky box hits unlock the wardrobe. A gap of more than two seconds
+resets the streak. Taps and jumps both count. Each subsequent hit changes
+the outfit without an immediate repeat. The golden hoodie has a 5% chance
+when JJ is wearing another outfit. The layout keeps the wardrobe across
+navigation and theme changes until the page reloads.
+
 ### Retro project disclosure
 
 The drawer expands in steps while ten columns of coloured blocks drop away
