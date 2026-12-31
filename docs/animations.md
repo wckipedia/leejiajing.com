@@ -22,22 +22,6 @@ home/contact route transition.
   or the window loses focus.
 - Coarse pointers receive the settled static state.
 
-### Gravity mode (experiment)
-
-Five quick clicks, taps or keyboard activations on the name load Matter.js and
-drop the letters into a temporary layer. Drag and release to throw them. They
-return after six idle seconds. Escape, scrolling, resizing or leaving the page
-immediately restores the heading. Reduced motion disables the effect.
-
-The source retains attribution to the CodePen concept that informed the
-interaction.
-
-## Letter Leap
-
-Enter ↑ ↑ ↓ ↓ ← → ← → B A outside a form field to open the arcade.
-The game loads on demand and waits for an explicit start. Space, Up or a
-tap starts a run or jumps. Motion stops on a miss, a win or closing the dialog.
-
 ## Project disclosure
 
 - Only one project may be open at a time.
@@ -107,8 +91,7 @@ The uppercase title builds from connected four-square pieces. Each piece
 stays hidden until 100 ms before its drop, then fades in and falls
 one grid row at a time without rotating, building
 each letter from the bottom up. Each shadow fades in over 320 ms once the last piece of that
-letter lands. The second line on phones has its own drop area. Gravity mode can
-interrupt the intro and uses the completed letters. Reduced motion skips
+letter lands. The second line on phones has its own drop area. Reduced motion skips
 the assembly.
 Clouds drift continuously at different speeds and stars twinkle independently. Reduced motion keeps the scene still.
 

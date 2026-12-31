@@ -14,7 +14,6 @@
 		"@sveltejs/kit": "^2.39.1",
 		"@sveltejs/vite-plugin-svelte": "^6.2.1",
 		"@tailwindcss/vite": "^4.1.17",
-		"@types/matter-js": "^0.20.2",
 		"@types/node": "^25.9.1",
 		"svelte": "^5.43.14",
 		"svelte-check": "^4.3.4",
@@ -29,7 +28,6 @@
 		"@fontsource/press-start-2p": "^6.0.1",
 		"@lucide/svelte": "^1.17.0",
 		"clsx": "^2.1.1",
-		"matter-js": "^0.20.0",
 		"motion": "^12.40.0",
 		"tailwind-merge": "^3.6.0",
 		"tailwind-variants": "^3.2.2"
