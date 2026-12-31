@@ -34,10 +34,11 @@
 <style>
 	button {
 		position: absolute;
-		left: var(--box-centre, 10%);
-		transform: translateX(-50%);
+		/* Centre in layout so offsetLeft matches the visible collision edge. */
+		--size: 54px;
+		left: calc(var(--box-centre, 10%) - var(--size) / 2);
 		bottom: calc(var(--floor) + 124px);
-		width: 54px;
+		width: var(--size);
 		padding: 0;
 		border: none;
 		background: transparent;
@@ -58,7 +59,7 @@
 		100% { transform: translateY(0); opacity: 0; }
 	}
 	@media (max-width: 700px) {
-		button { bottom: calc(var(--floor) + 86px); width: 44px; }
+		button { bottom: calc(var(--floor) + 86px); --size: 44px; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.bumped { animation: none; }
