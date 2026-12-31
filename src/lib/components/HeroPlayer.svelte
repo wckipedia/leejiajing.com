@@ -53,6 +53,7 @@
 	const body = sprite(hoodie);
 	const lifted = sprite(hoodie.map((row, i) => i < 3 ? row : '......' + row.slice(6, 13)));
 	const startled = sprite(head.map((row, i) => i === 14 ? '.....kddsskkssdk....' : row));
+	let cheering = $state(false);
 	let dragging = $state(false);
 	const legs = [stand, stride, leap, duck].map(sprite);
 	let player: HTMLButtonElement;
@@ -152,8 +153,21 @@
 			};
 		}
 		let grab: { id: number; left: number; top: number; x: number; height: number } | undefined;
+		let suppressClick = false;
+		let cheerTimer: ReturnType<typeof setTimeout>;
+		player.onclick = event => {
+			if (event.detail && suppressClick) return;
+			cheering = true;
+			clearTimeout(cheerTimer);
+			cheerTimer = setTimeout(() => cheering = false, 650);
+			if (!height && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				velocity = 380;
+				start();
+			}
+		};
 		player.onpointerdown = event => {
 			if (event.button !== 0 || grab) return;
+			suppressClick = false;
 			player.setPointerCapture(event.pointerId);
 			grab = { id: event.pointerId, left: event.clientX, top: event.clientY, x, height };
 		};
@@ -162,6 +176,8 @@
 			const dx = event.clientX - grab.left;
 			const dy = event.clientY - grab.top;
 			if (!dragging && Math.hypot(dx, dy) < 5) return;
+			suppressClick = true;
+			cheering = false;
 			dragging = true;
 			cancelAnimationFrame(frame);
 			frame = velocity = 0;
@@ -188,6 +204,7 @@
 		window.addEventListener('scroll', reset);
 		return () => {
 			reset();
+			clearTimeout(cheerTimer);
 			observer.disconnect();
 			window.removeEventListener('keydown', press);
 			window.removeEventListener('keyup', release);
@@ -207,12 +224,19 @@
 
 <div class="stage">
 	<LuckyBox bind:this={box} />
-	<button type="button" class="player" aria-label="Jia Jing" class:dragging bind:this={player}
+	<button type="button" class="player" aria-label="Cheer on Jia Jing" class:dragging bind:this={player}
 		style:transform="translate({Math.round(x)}px, {-Math.round(height)}px) scaleX({facing})">
 		<svg aria-hidden="true" viewBox="0 0 20 27" shape-rendering="crispEdges">
 			{@render layer(legs[pose], pose === 3 ? 24 : 22)}
 			{@render layer(dangling ? lifted : body, pose === 3 ? 16 : 14)}
 			{@render layer(dangling ? startled : portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
+			{#if cheering}
+				<g class="heart">
+					<path fill="#211a41" d="M5 -11H9V-10H11V-11H15V-10H16V-6H15V-5H14V-4H13V-3H12V-2H11V-1H9V-2H8V-3H7V-4H6V-5H5V-6H4V-10H5Z"/>
+					<path fill="#ff3871" d="M5 -10H9V-9H11V-10H15V-6H14V-5H13V-4H12V-3H11V-2H9V-3H8V-4H7V-5H6V-6H5Z"/>
+					<path fill="white" d="M6 -9H8V-8H7V-7H6Z"/>
+				</g>
+			{/if}
 			{#if dangling}
 				{#each [false, true] as right}
 					<g transform={right ? 'translate(19 0) scale(-1 1)' : undefined}>
@@ -238,8 +262,14 @@
 <style>
 	.arm { transform-origin: 6px 18px; transform: rotate(50deg); }
 	@media (prefers-reduced-motion: no-preference) {
+		.heart { animation: float-heart 650ms ease-out both; }
 		.arm { animation: flail 170ms steps(4) infinite alternate; }
 		.arm.right { animation-delay: -170ms; }
+	}
+	@keyframes float-heart {
+		0% { opacity: 0; }
+		20%, 70% { opacity: 1; }
+		100% { opacity: 0; transform: translateY(-10px); }
 	}
 	@keyframes flail {
 		from { transform: rotate(-45deg); }
