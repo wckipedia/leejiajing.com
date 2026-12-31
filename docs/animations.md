@@ -103,9 +103,9 @@ Five activations of Light/Dark spaced at most 600 ms apart toggle retro mode and
 the visitor to the top of the page. A staggered block wipe covers the design change. The theme persists across client-side
 navigation and resets on reload. The original design is the default.
 
-The uppercase title builds from connected four-square pieces. They slide
-sideways, turn where needed and drop straight into each letter from the
-bottom up. Each shadow fades in over 320 ms once the last piece of that
+The uppercase title builds from connected four-square pieces. Each piece
+falls one grid row at a time without rotating, building
+each letter from the bottom up. Each shadow fades in over 320 ms once the last piece of that
 letter lands. The second line on phones has its own drop area. Gravity mode can
 interrupt the intro and uses the completed letters. Reduced motion skips
 the assembly.

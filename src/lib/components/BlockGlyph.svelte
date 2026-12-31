@@ -22,13 +22,8 @@
 			});
 		});
 		return groups.map(cells => {
-			const left = Math.min(...cells.map(cell => cell.x));
-			const right = Math.max(...cells.map(cell => cell.x));
-			const bottom = Math.max(...cells.map(cell => cell.y));
-			const square = right - left === 1 && bottom - cells[0].y === 1;
-			const side = left + right < rows[0].length - 1 ? 1 : -1;
 			const faces = (shape: string) => cells.map(({ x, y }) => `M${x * 10} ${y * 10}${shape}`).join('');
-			return { faces, bottom, side, square };
+			return { faces };
 		});
 	});
 </script>
@@ -36,12 +31,7 @@
 <svg viewBox={`-2 -2 ${width} 88`} width={`${width / 54}em`} height="100%" aria-hidden="true" class:assembling style:--count={pieces.length}>
 	<path class="depth" d={pieces.map(p => p.faces('m-1.5 -1.5h13v17h-13Z')).join('')} fill="#211a41" />
 	{#each pieces as piece, i}
-		<g
-			style:--piece={i}
-			style:--shift={`${piece.side * 10}px`}
-			style:--turn={`${piece.square ? 0 : 90 * piece.side}deg`}
-			style:--above={`${-10 * (piece.bottom + 1)}px`}
-		>
+		<g style:--piece={i}>
 			<path d={piece.faces('h10v10h-10Z')} fill="currentColor" />
 			<path d={piece.faces('h10l-2 2h-6v6l-2 2Z')} fill="white" opacity=".56" />
 			<path d={piece.faces('m10 0v10h-10l2-2h6v-6Z')} fill="#281443" opacity=".33" />
@@ -63,8 +53,6 @@
 			animation-delay: calc(var(--first-drop) + (var(--count) - 1) * var(--interval) + var(--fall-time));
 		}
 		.assembling g {
-			transform-box: fill-box;
-			transform-origin: center;
 			animation: place var(--fall-time) linear backwards;
 			animation-delay: calc(var(--first-drop) + var(--piece) * var(--interval));
 		}
@@ -76,17 +64,11 @@
 	}
 
 	@keyframes place {
-		0% {
-			transform: translate(var(--shift), calc(var(--above) - 85px)) rotate(var(--turn));
-			opacity: 0;
+		/* Sixteen rows at ten SVG units per tile. */
+		from {
+			transform: translateY(-160px);
+			animation-timing-function: steps(16, end);
 		}
-		12% { opacity: 1; }
-		30% { transform: translate(var(--shift), calc(var(--above) - 48px)) rotate(var(--turn)); }
-		50% { transform: translate(var(--shift), calc(var(--above) - 28px)) rotate(0); }
-		65% {
-			transform: translateY(var(--above));
-			animation-timing-function: cubic-bezier(.45, 0, .8, .6);
-		}
-		100% { transform: none; }
+		to { transform: translateY(0); }
 	}
 </style>
