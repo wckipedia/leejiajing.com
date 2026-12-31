@@ -51,8 +51,22 @@
 	}
 	const portrait = sprite(head);
 	const body = sprite(hoodie);
-	const lifted = sprite(hoodie.map((row, i) => i < 3 ? row : '......' + row.slice(6, 13)));
-	const startled = sprite(head.map((row, i) => i === 14 ? '.....kddsskkssdk....' : row));
+	// The raised sleeves overlap the cheeks while the feet move independently.
+	const held = sprite([
+		'....kk........kk....',
+		'...ksskk....kkssk...',
+		'...kssskrrrrksssk...',
+		'...rddsrpddprsddr...',
+		'..rarrprwppwrprrar..',
+		'..rappprwppwrpppar..',
+		'...rppprpaaprpppr...',
+		'....rrrprppprrrr....',
+		'.....rrrrrrrrrr.....',
+		'.....kbbbbbbbbk.....'
+	]);
+	const foot = sprite(['.....kbbbk', '.....kbbbk', '....kkkkkk', '...kwwwwk', '...kkkkkk']);
+	const startled = sprite([...head.slice(0, 13), '....kdsssskkdsssk...', '.....kddsskmssdk....', head[15]]);
+	let tilt = $state(0);
 	let cheering = $state(false);
 	let dragging = $state(false);
 	const legs = [stand, stride, leap, duck].map(sprite);
@@ -153,6 +167,12 @@
 			};
 		}
 		let grab: { id: number; left: number; top: number; x: number; height: number } | undefined;
+		let settle: ReturnType<typeof setTimeout>;
+		function lean(delta: number) {
+			tilt = Math.max(-12, Math.min(12, delta * 1.6));
+			clearTimeout(settle);
+			settle = setTimeout(() => tilt = 0, 85);
+		}
 		let suppressClick = false;
 		let cheerTimer: ReturnType<typeof setTimeout>;
 		player.onclick = event => {
@@ -181,7 +201,9 @@
 			dragging = true;
 			cancelAnimationFrame(frame);
 			frame = velocity = 0;
-			x = Math.max(0, Math.min(limit, grab.x + dx));
+			const nextX = Math.max(0, Math.min(limit, grab.x + dx));
+			if (nextX !== x) lean(nextX - x);
+			x = nextX;
 			height = Math.max(0, Math.min(player.offsetTop, grab.height - dy));
 			pose = height ? 1 : 0;
 		};
@@ -189,11 +211,15 @@
 			if (event.pointerId !== grab?.id) return;
 			grab = undefined;
 			dragging = false;
+			clearTimeout(settle);
+			tilt = 0;
 			start();
 		};
 		function reset() {
 			grab = undefined;
 			dragging = false;
+			clearTimeout(settle);
+			tilt = 0;
 			inputs.clear();
 			cancelAnimationFrame(frame);
 			frame = velocity = height = pose = 0;
@@ -226,27 +252,30 @@
 	<LuckyBox bind:this={box} />
 	<button type="button" class="player" aria-label="Cheer on Jia Jing" class:dragging bind:this={player}
 		style:transform="translate({Math.round(x)}px, {-Math.round(height)}px) scaleX({facing})">
-		<svg aria-hidden="true" viewBox="0 0 20 27" shape-rendering="crispEdges">
-			{@render layer(legs[pose], pose === 3 ? 24 : 22)}
-			{@render layer(dangling ? lifted : body, pose === 3 ? 16 : 14)}
-			{@render layer(dangling ? startled : portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
+		<svg aria-hidden="true" style:--lean={dangling ? tilt * facing + "deg" : "0deg"} viewBox="0 0 20 27" shape-rendering="crispEdges">
+			{#if dangling}
+				{#each [false, true] as right}
+					<g transform={right ? 'translate(20 0) scale(-1 1)' : undefined}>
+						<g class="foot" class:right>{@render layer(foot, 22)}</g>
+					</g>
+				{/each}
+				{@render layer(startled, 0)}
+				{@render layer(held, 13)}
+				<g class="surprise">
+					<path fill="#211a41" d="M21 0H26V7H25V11H21Z"/>
+					<path fill="#ffdf46" d="M22 1H25V5H24V7H22ZM22 8H24V10H22Z"/>
+				</g>
+			{:else}
+				{@render layer(legs[pose], pose === 3 ? 24 : 22)}
+				{@render layer(body, pose === 3 ? 16 : 14)}
+				{@render layer(portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
+			{/if}
 			{#if cheering}
 				<g class="heart">
 					<path fill="#211a41" d="M5 -11H9V-10H11V-11H15V-10H16V-6H15V-5H14V-4H13V-3H12V-2H11V-1H9V-2H8V-3H7V-4H6V-5H5V-6H4V-10H5Z"/>
 					<path fill="#ff3871" d="M5 -10H9V-9H11V-10H15V-6H14V-5H13V-4H12V-3H11V-2H9V-3H8V-4H7V-5H6V-6H5Z"/>
 					<path fill="white" d="M6 -9H8V-8H7V-7H6Z"/>
 				</g>
-			{/if}
-			{#if dangling}
-				{#each [false, true] as right}
-					<g transform={right ? 'translate(19 0) scale(-1 1)' : undefined}>
-						<g class="arm" class:right>
-							<path fill="#0c0c14" d="M7 16H1V15H-2V20H7Z"/>
-							<path fill="#494957" d="M1 17H6V18H1Z"/>
-							<path fill="#ffbf90" d="M-2 16H0V19H-2Z"/>
-						</g>
-					</g>
-				{/each}
 			{/if}
 		</svg>
 	</button>
@@ -260,20 +289,29 @@
 </div>
 
 <style>
-	.arm { transform-origin: 6px 18px; transform: rotate(50deg); }
 	@media (prefers-reduced-motion: no-preference) {
+		.player svg {
+			transform-origin: 50% 15%;
+			transform: rotate(var(--lean));
+			transition: transform 140ms ease-out;
+		}
+		.foot { animation: kick 340ms steps(3) 3; }
+		.foot.right { animation-delay: 170ms; }
+		.surprise { animation: exclaim 900ms ease-out both; }
 		.heart { animation: float-heart 650ms ease-out both; }
-		.arm { animation: flail 170ms steps(4) infinite alternate; }
-		.arm.right { animation-delay: -170ms; }
+	}
+	@keyframes kick {
+		45% { transform: translate(-2px, -2px); }
+	}
+	@keyframes exclaim {
+		from { opacity: 0; transform: translate(-2px, 4px); }
+		18%, 70% { opacity: 1; transform: translate(0); }
+		to { opacity: 0; transform: translateY(-3px); }
 	}
 	@keyframes float-heart {
 		0% { opacity: 0; }
 		20%, 70% { opacity: 1; }
 		100% { opacity: 0; transform: translateY(-10px); }
-	}
-	@keyframes flail {
-		from { transform: rotate(-45deg); }
-		to { transform: rotate(60deg); }
 	}
 	.player {
 		background: transparent;
