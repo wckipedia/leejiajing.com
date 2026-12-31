@@ -1,4 +1,5 @@
 <script lang="ts">
+	import HeroPlayer from './HeroPlayer.svelte';
 	// Stepped silhouettes leave the centre open for the title and links.
 	function hills(base: number, height: number, phase: number) {
 		let path = 'M0 60';
@@ -58,6 +59,7 @@
 			</g>
 		{/each}
 	</svg>
+	<HeroPlayer />
 </div>
 
 <style>
