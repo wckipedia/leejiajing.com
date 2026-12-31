@@ -34,7 +34,7 @@
 <style>
 	button {
 		position: absolute;
-		left: 50%;
+		left: var(--box-centre, 10%);
 		transform: translateX(-50%);
 		bottom: calc(var(--floor) + 124px);
 		width: 54px;

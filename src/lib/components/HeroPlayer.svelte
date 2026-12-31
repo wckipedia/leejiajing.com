@@ -85,6 +85,7 @@
 
 	onMount(() => {
 		const stage = player.parentElement!;
+		const initial = stage.closest('.hero')?.querySelector('.kinetic-name__character');
 		const inputs = new Map<string | number, string>();
 		function held(key: string) {
 			for (const value of inputs.values()) if (value === key) return true;
@@ -96,6 +97,11 @@
 		let last = 0;
 		let distance = 0;
 		function resize() {
+			if (initial) {
+				const letter = initial.getBoundingClientRect();
+				const centre = letter.left + letter.width / 2 - stage.getBoundingClientRect().left;
+				stage.style.setProperty('--box-centre', centre + 'px');
+			}
 			const fraction = limit ? x / limit : .21;
 			limit = Math.max(0, stage.clientWidth - player.clientWidth);
 			x = limit * fraction;
@@ -104,6 +110,7 @@
 		const observer = new ResizeObserver(resize);
 		observer.observe(stage);
 		observer.observe(player);
+		if (initial) observer.observe(initial);
 
 		function move(time: number) {
 			const dt = Math.min(.04, (time - last) / 1000);
@@ -331,6 +338,7 @@
 		.controls {
 			position: absolute;
 			inset: auto 4% calc(min(3.3vw, 4.8%) + 90px);
+			left: min(calc(var(--box-centre) + 38px), 96% - 214px);
 			display: flex;
 			gap: 10px;
 			z-index: 1;
