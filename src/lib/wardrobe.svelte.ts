@@ -18,12 +18,17 @@ export class Wardrobe {
 	unlocked = $derived(this.outfit !== 'Black hoodie');
 	private streak = 0;
 	private lastHit = 0;
+	private readyAt = 0;
 
 	hit() {
 		const now = performance.now();
+		if (now < this.readyAt) return;
 		this.streak = now - this.lastHit > 2000 ? 1 : this.streak + 1;
 		this.lastHit = now;
-		if (!this.unlocked && this.streak < 5) return;
+		if (this.streak < 5) return;
+
+		this.streak = 0;
+		this.readyAt = now + 3000;
 		const options = regular.filter(name => name !== this.outfit);
 		this.outfit = this.outfit !== 'Golden hoodie' && Math.random() < .05
 			? 'Golden hoodie'

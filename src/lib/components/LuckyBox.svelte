@@ -4,10 +4,13 @@
 	let { wardrobe }: { wardrobe: Wardrobe } = $props();
 	let box: HTMLButtonElement;
 	let hits = $state(0);
+	let showLabel = $state(false);
 
 	function hit() {
 		hits++;
+		const previous = wardrobe.outfit;
 		wardrobe.hit();
+		if (wardrobe.outfit !== previous) showLabel = true;
 	}
 
 	export function bump(centre: number, previous: number, next: number) {
@@ -19,7 +22,7 @@
 	}
 </script>
 
-<button bind:this={box} aria-label={wardrobe.unlocked ? 'Change outfit' : 'Pop a lucky coin'} onclick={hit}>
+<button bind:this={box} aria-label={wardrobe.unlocked ? 'Hit five times to change outfit' : 'Pop a lucky coin'} onclick={hit}>
 	{#key hits}
 		<svg class:bumped={hits > 0} viewBox="0 0 18 18" shape-rendering="crispEdges" aria-hidden="true">
 			<path fill="#211a41" d="M1 0H17V1H18V17H17V18H1V17H0V1H1Z"/>
@@ -28,9 +31,6 @@
 			<path fill="#fff897" d="M1 1H16V2H2V14H1Z"/>
 			<path fill="#712344" d="M3 3h1v1H3ZM14 3h1v1h-1ZM3 12h1v1H3ZM14 12h1v1h-1ZM6 4h6v1h1v3h-2v1h-1v1H8V8h1V7h2V6H7v1H5V5h1ZM8 11h2v2H8Z"/>
 		</svg>
-		{#if hits && wardrobe.unlocked}
-			<span class="label" class:rare={wardrobe.outfit === 'Golden hoodie'}>{wardrobe.outfit}</span>
-		{/if}
 		{#if hits}
 			<svg class="coin" viewBox="0 0 14 16" shape-rendering="crispEdges" aria-hidden="true">
 				<path fill="#552342" d="M4 0H10V1H12V3H13V13H12V15H10V16H4V15H2V13H1V3H2V1H4Z"/>
@@ -38,6 +38,11 @@
 				<path fill="#fff687" d="M4 2H10V3H5V5H4V12H3V4H4ZM6 5H8V11H6Z"/>
 				<path fill="#db521e" d="M8 5H9V12H6V11H8Z"/>
 			</svg>
+		{/if}
+	{/key}
+	{#key wardrobe.outfit}
+		{#if showLabel}
+			<span class="label" class:rare={wardrobe.outfit === 'Golden hoodie'}>{wardrobe.outfit}</span>
 		{/if}
 	{/key}
 </button>

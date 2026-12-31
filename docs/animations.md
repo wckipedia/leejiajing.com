@@ -97,9 +97,10 @@ Clouds drift continuously at different speeds and stars twinkle independently. R
 
 ### Mystery wardrobe
 
-Five lucky box hits unlock the wardrobe. A gap of more than two seconds
-resets the streak. Taps and jumps both count. Each subsequent hit changes
-the outfit without an immediate repeat. The golden hoodie has a 5% chance
+Every outfit change requires five lucky box hits. Taps and jumps both count.
+A gap of more than two seconds resets the streak. For three seconds after
+a change, hits still release coins but do not count towards the next outfit.
+Outfits never repeat immediately. The golden hoodie has a 5% chance
 when JJ is wearing another outfit. The layout keeps the wardrobe across
 navigation and theme changes until the page reloads.
 
