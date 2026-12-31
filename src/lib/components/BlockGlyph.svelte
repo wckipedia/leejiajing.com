@@ -49,16 +49,19 @@
 			--fall-time: 460ms;
 		}
 		.assembling .depth {
-			animation: settle-shadow 320ms ease-out backwards;
+			animation: fade-in 320ms ease-out backwards;
 			animation-delay: calc(var(--first-drop) + (var(--count) - 1) * var(--interval) + var(--fall-time));
 		}
 		.assembling g {
-			animation: place var(--fall-time) linear backwards;
-			animation-delay: calc(var(--first-drop) + var(--piece) * var(--interval));
+			--drop: calc(var(--first-drop) + var(--piece) * var(--interval));
+			--fade: 100ms;
+			animation:
+				fade-in var(--fade) ease-out calc(var(--drop) - var(--fade)) backwards,
+				place var(--fall-time) linear var(--drop) backwards;
 		}
 	}
 
-	@keyframes settle-shadow {
+	@keyframes fade-in {
 		from { opacity: 0; }
 		to { opacity: 1; }
 	}
