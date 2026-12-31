@@ -3,7 +3,7 @@
 
 	const palette: Record<string, string> = {
 		k: '#181429', h: '#302d40', l: '#565168', s: '#ffbf90', d: '#d98267',
-		m: '#a84946', w: '#fffbea', g: '#68617a', p: '#ff2877', r: '#b71656', a: '#ff83aa', b: '#394174'
+		m: '#a84946', w: '#fffbea', g: '#68617a', p: '#22232c', r: '#0c0c14', a: '#494957', b: '#394174'
 	};
 	const head = [
 		'.......kk..kk.......',
@@ -23,13 +23,15 @@
 		'.....kddssmmssdk....',
 		'......kkkkkkkkk.....'
 	];
-	const shirt = [
-		'.....kppkddkppk.....',
-		'....kapppkkppppk....',
-		'....kppkrppppkrk....',
-		'....krrkpppppkrk....',
-		'....ksskppppkssk....',
-		'....kddkrrrrkddk....'
+	const hoodie = [
+		'....raar.....rar....',
+		'...rapparrrrparr....',
+		'...rappprddrpppr....',
+		'...rppprwpprwpppr...',
+		'...rpprpwpprwrppr...',
+		'...rrrpppaapprrrr...',
+		'...rssrprppprrssr...',
+		'...rddrrrrrrrrddr...'
 	];
 	const stand = ['.....kbbbbbbbbk','.....kbbbk.kbbk','.....kkkk..kkkk','....kwwwk.kwwwk','....kkkkk.kkkkk'];
 	const stride = ['....kbbbbbbbbbk','...kbbbkkkbbbbbk','..kwbbk....kkbbwk','..kwwk......kwwwk','...kk.......kkkkk'];
@@ -45,7 +47,7 @@
 		return Object.entries(paths);
 	}
 	const portrait = sprite(head);
-	const body = sprite(shirt);
+	const body = sprite(hoodie);
 	const legs = [stand, stride, leap, duck].map(sprite);
 	let player: SVGSVGElement;
 	let x = $state(0);
@@ -138,7 +140,7 @@
 <svg bind:this={player} viewBox="0 0 20 27" shape-rendering="crispEdges"
 	style:transform="translate({Math.round(x)}px, {-Math.round(height)}px) scaleX({facing})">
 	{@render layer(legs[pose], pose === 3 ? 24 : 22)}
-	{@render layer(body, pose === 3 ? 18 : 16)}
+	{@render layer(body, pose === 3 ? 16 : 14)}
 	{@render layer(portrait, pose === 3 ? 5 : pose === 1 ? 1 : 0)}
 </svg>
 
